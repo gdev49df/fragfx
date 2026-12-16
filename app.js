@@ -14,9 +14,9 @@
     $('dsum').textContent = 'Убийств: ' + kills;
     death.classList.toggle('on', dead);
   };
-  const kill = () => {
+  const kill = (auto) => {
     if (dead) return;
-    hint.classList.add('off');
+    if (auto !== true) hint.classList.add('off');
     kills = kills >= 5 ? 1 : kills + 1;
     xh.classList.remove('ace');
     retrigger(xh, 'hit'); retrigger(vig, 'on');
@@ -35,7 +35,19 @@
 
   demo.addEventListener('pointerdown', e => { e.preventDefault(); kill(); });
   demo.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); kill(); } });
-  $('kill').onclick = kill; $('dmg').onclick = dmg; $('rnd').onclick = round;
+  // сам играет, пока на макет никто не нажимал: серия убийств, урон, новый раунд
+  let lastUser = 0, step = 0, seen = true;
+  const mark = () => { lastUser = Date.now(); };
+  ['pointerdown', 'keydown'].forEach(t => demo.addEventListener(t, mark));
+  document.querySelector('.demo-ctl').addEventListener('click', mark);
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(demo);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
+    if (!seen || document.hidden || Date.now() - lastUser < 7000) return;
+    const seq = ['k', 'k', 'd', 'k', 'k', 'k', 'r'];
+    const a = seq[step++ % seq.length];
+    if (a === 'k') kill(true); else if (a === 'd') dmg(); else round();
+  }, 1700);
+  $('kill').onclick = () => kill(); $('dmg').onclick = dmg; $('rnd').onclick = round;
   }
 
   // подпись кнопок скачивания: номер последней версии, если релиз уже опубликован
@@ -46,3 +58,6 @@
       const v = document.getElementById('dlver'); if (v) v.textContent = 'Последний релиз: ' + j.tag_name + '. Файл FragFX.exe находится в разделе Assets страницы релиза.';
     }).catch(() => {});
 })();
+
+// подсветка карточек за курсором
+document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
