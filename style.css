@@ -404,3 +404,11 @@ main > .phead { padding-top: 132px; }
 .hero .cmp { margin-top: 0; border-radius: 22px 0 0 22px; border-right: 0; }
 .hero .cmp-note { padding-right: 20px; max-width: 62ch; }
 @media (max-width: 1100px) { .hero .cmp { border-radius: 20px; border-right: 1px solid var(--line2); } .hero .cmp-note { padding-right: 0; } }
+
+/* главный экран без макета: один столбец */
+.hero { min-height: 0; } .hero + .sec, .hero + .sec.ba { padding-top: 24px; }
+.hero-in { grid-template-columns: 1fr; padding: 168px 0 72px; width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+.hero h1 { max-width: 14ch; font-size: clamp(2.8rem, 7vw, 5.6rem); }
+.hero-copy .lead { max-width: 52ch; font-size: 1.25rem; }
+.hero .cmp, .cmp { border-radius: 22px; border-right: 1px solid var(--line2); }
+@media (max-width: 900px) { .hero-in { padding: 132px 0 40px; } }
