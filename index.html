@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317191E'/%3E%3Cpath d='M16 7l9 9-9 9-9-9z' fill='none' stroke='%238E9BFF' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%238E9BFF'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Tektur:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,32 +26,34 @@
 <main id="main">
 
 <section class="hero" id="top">
-  <div class="wrap">
-    <h1>Свой HUD для CS2. Без читов.</h1>
-    <p class="lead">Эффекты убийств, экономика раунда, история матчей и озвучка событий поверх игры. Программа получает данные только от официального Game State Integration.</p>
-    <div class="cta">
-      <a class="btn btn-main" href="https://github.com/gdev49df/fragfx/releases/latest" data-dl>Скачать для Windows</a>
-      <a class="btn btn-ghost" href="/setup">Как подключить</a>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <h1>Свой HUD для CS2. Без читов.</h1>
+      <p class="lead">Эффекты убийств, экономика раунда, история матчей и озвучка событий поверх игры. Программа получает данные только из официального Game State Integration и показывает ваши собственные цифры.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="https://github.com/gdev49df/fragfx/releases/latest" data-dl>Скачать для Windows</a>
+        <a class="btn btn-glass" href="/setup">Как подключить</a>
+      </div>
+      <p class="fine">Windows 10 и 11. Один портативный файл FragFX.exe, установка не нужна.</p>
     </div>
-    <p class="fine">Windows 10 и 11. Один портативный файл FragFX.exe, установка не нужна.</p>
-  </div>
-  <div class="wrap wide">
-    <div class="demo" id="demo" tabindex="0" role="application" aria-label="Демонстрация: нажмите на экран, чтобы получить убийство">
-      <div class="scene" aria-hidden="true"><i class="sky"></i><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><i class="floor"></i></div>
-      <div class="vig" id="vig" aria-hidden="true"></div>
-      <div class="panel hp" aria-hidden="true"><div class="hp-n"><b id="hpn">100</b><span>здоровье</span></div><div class="bar"><i id="hpbar"></i></div><div class="ar"><span>броня</span><b>87</b></div></div>
-      <div class="panel eco" aria-hidden="true"><div class="eco-m">$ 4 750</div><div class="eco-t">Полная закупка</div></div>
-      <div class="panel kc" aria-hidden="true">Убийств за раунд <b id="kc">0</b></div>
-      <div class="xhair" id="xhair" aria-hidden="true"><i></i><i></i><i></i><i></i><u id="ring"></u></div>
-      <div class="announce" id="ann" aria-live="polite"></div>
-      <div class="death" id="death" aria-hidden="true"><b>Итог раунда</b><span id="dsum">Убийств: 0</span></div>
-      <div class="hint" id="hint">Нажмите на экран</div>
-    </div>
-    <div class="demo-ctl">
-      <button class="btn btn-main" id="kill" type="button">Убить</button>
-      <button class="btn btn-ghost" id="dmg" type="button">Получить урон</button>
-      <button class="btn btn-ghost" id="rnd" type="button">Новый раунд</button>
-      <span class="demo-note">Это макет в браузере. В игре панели рисует программа и их можно двигать в редакторе HUD.</span>
+    <div class="hero-demo">
+      <div class="demo brk" id="demo" tabindex="0" role="application" aria-label="Демонстрация: нажмите на экран, чтобы получить убийство">
+        <div class="scene" aria-hidden="true"><i class="sky"></i><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><i class="floor"></i></div>
+        <div class="vig" id="vig" aria-hidden="true"></div>
+        <div class="panel hp" aria-hidden="true"><div class="hp-n"><b id="hpn">100</b><span>здоровье</span></div><div class="bar"><i id="hpbar"></i></div><div class="ar"><span>броня</span><b>87</b></div></div>
+        <div class="panel eco" aria-hidden="true"><div class="eco-m">$ 4 750</div><div class="eco-t">Полная закупка</div></div>
+        <div class="panel kc" aria-hidden="true">Убийств за раунд <b id="kc">0</b></div>
+        <div class="xhair" id="xhair" aria-hidden="true"><i></i><i></i><i></i><i></i><u id="ring"></u></div>
+        <div class="announce" id="ann" aria-live="polite"></div>
+        <div class="death" id="death" aria-hidden="true"><b>Итог раунда</b><span id="dsum">Убийств: 0</span></div>
+        <div class="hint" id="hint">Нажмите на экран</div>
+      </div>
+      <div class="demo-ctl">
+        <button class="btn btn-main" id="kill" type="button">Убить</button>
+        <button class="btn btn-glass" id="dmg" type="button">Получить урон</button>
+        <button class="btn btn-glass" id="rnd" type="button">Новый раунд</button>
+        <span class="demo-note">Макет в браузере. В игре панели рисует программа, их можно двигать в редакторе HUD.</span>
+      </div>
     </div>
   </div>
 </section>
@@ -59,17 +61,12 @@
 <section class="sec">
   <div class="wrap">
     <h2>Главное в программе</h2>
-    <div class="quad">
-      <a class="q" href="/features#effects"><h3>Эффекты и озвучка</h3><p>Маркер, кольца и виньетка при убийстве, метка эйса и отдельные звуки от первой крови до рампейджа.</p><span class="more">Подробнее</span></a>
-      <a class="q" href="/features#hud"><h3>HUD поверх игры</h3><p>Здоровье, экономика, счёт раундов и подсказки. Каждую панель можно перетащить и убрать.</p><span class="more">Подробнее</span></a>
-      <a class="q" href="/features#stats"><h3>Статистика и тренировка</h3><p>Сессия, история матчей, цели, таймер и свой локальный сервер с ботами.</p><span class="more">Подробнее</span></a>
-      <a class="q" href="/features#style"><h3>Оформление</h3><p>Цвета, стеклянные карточки, обои из картинки или видео и семь шрифтов.</p><span class="more">Подробнее</span></a>
+    <div class="bento">
+      <a class="card c-fx" href="/features#effects"><div class="c-t"><h3>Эффекты и озвучка</h3><p>Маркер, кольца и виньетка при убийстве, метка эйса и отдельные звуки от первой крови до рампейджа.</p></div><figure class="shot brk"><img src="assets/menu-visuals.webp" alt="Меню FragFX: настройки эффекта убийства" width="1184" height="760"></figure></a>
+      <a class="card c-hud" href="/features#hud"><h3>HUD поверх игры</h3><p>Здоровье, экономика, счёт раундов и подсказки. Каждую панель можно перетащить и уменьшить.</p><div class="c-num" aria-hidden="true">$ 4 750</div></a>
+      <a class="card c-st" href="/features#stats"><h3>Статистика и тренировка</h3><p>Сессия, история матчей, цели, таймер и свой локальный сервер с ботами.</p><div class="c-num" aria-hidden="true">K/D · HS · MVP</div></a>
+      <a class="card c-sty" href="/features#style"><div class="c-t"><h3>Оформление</h3><p>Цвета, стеклянные карточки, обои из картинки или видео и семь шрифтов.</p></div><figure class="shot brk"><img src="assets/menu-themes.webp" alt="Меню FragFX: темы, стекло и обои" width="1184" height="760"></figure></a>
     </div>
-  </div>
-  <div class="wrap wide shots">
-    <figure class="shot s1"><img src="assets/menu-visuals.webp" alt="Меню FragFX: настройки эффекта убийства" width="1184" height="760"></figure>
-    <figure class="shot s2"><img src="assets/menu-hud.webp" alt="Меню FragFX: модули HUD, экономика и подсказки раунда" width="1184" height="760"></figure>
-    <figure class="shot s3"><img src="assets/menu-themes.webp" alt="Меню FragFX: темы, стекло и обои" width="1184" height="760"></figure>
   </div>
 </section>
 
