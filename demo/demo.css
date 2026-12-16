@@ -1,0 +1,4 @@
+/* только для web-демо */
+.webdemo .wc, .webdemo .wc + .sep, .webdemo #gsi { display: none; }
+.webdemo .shell { border-radius: 0; }
+.webdemo .sep { display: none; }

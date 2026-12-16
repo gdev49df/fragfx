@@ -78,28 +78,26 @@ document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove'
   }, { threshold: 0.5 }).observe(box);
 })();
 
-// конфигуратор эффекта убийства
+// меню программы в браузере: события из iframe рисуются эффектом поверх скриншота
 (function () {
-  const v = document.getElementById('cfgv'); if (!v) return;
-  const $ = id => document.getElementById(id), form = $('cfgc');
-  let timer = 0, style = 'marker';
-  const play = () => {
-    v.classList.remove('go'); void v.offsetWidth;
-    v.className = v.className.replace(/\bs-\w+/g, '').trim() + ' s-' + style + ' go';
+  const dm = document.getElementById('dm'); if (!dm) return;
+  const fr = dm.querySelector('iframe'), tip = document.getElementById('dmTip');
+  let cfg = null, tm = 0, tt = 0;
+  const play = (styles, color, a, d) => {
+    dm.style.setProperty('--c', color); dm.style.setProperty('--a', a); dm.style.setProperty('--d', d + 'ms');
+    dm.classList.remove('go'); dm.className = dm.className.replace(/\bs-\w+/g, '').trim(); void dm.offsetWidth;
+    styles.forEach(s => dm.classList.add('s-' + s)); dm.classList.add('go');
+    clearTimeout(tm); tm = setTimeout(() => dm.classList.remove('go'), d + 500);
   };
-  const apply = (replay) => {
-    style = form.querySelector('[name=st]:checked').value;
-    v.style.setProperty('--a', $('rA').value / 100); v.style.setProperty('--d', $('rD').value + 'ms');
-    $('vA').textContent = $('rA').value + '%'; $('vD').textContent = $('rD').value + ' мс';
-    clearTimeout(timer); if (replay) timer = setTimeout(play, 120);
-  };
-  form.addEventListener('change', e => {
-    if (e.target.name === 'col') { v.style.setProperty('--c', e.target.value); $('cfgOwn').value = e.target.value; }
-    if (e.target.id === 'cfgOwn') { v.style.setProperty('--c', e.target.value); form.querySelectorAll('[name=col]').forEach(r => r.checked = false); }
-    apply(true);
+  const mod = id => (cfg && cfg.modules && cfg.modules[id]) || {};
+  addEventListener('message', e => {
+    if (e.source !== fr.contentWindow || !e.data || !e.data.fragfx) return;
+    const t = e.data.fragfx, d = e.data.data;
+    if (t === 'ready' || t === 'settings') { cfg = d; return; }
+    if (t !== 'test' || !d) return;
+    if (d.type === 'kill') { const k = mod('killfx'); if (k.enabled === false) return; play([k.style || 'marker'], d.color || k.color || '#FF3B3B', k.opacity != null ? k.opacity : .55, k.duration || 650); }
+    else if (d.type === 'ace') { const k = mod('ace'); if (k.enabled === false) return; play(['edges', 'ring'], k.color || '#FFD24A', k.opacity != null ? k.opacity : .7, 1100); }
+    else if (d.type === 'tip' && d.text) { tip.textContent = d.text; tip.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => tip.classList.remove('on'), 3200); }
   });
-  form.addEventListener('input', e => { if (e.target.id === 'rA' || e.target.id === 'rD' || e.target.id === 'cfgOwn') { if (e.target.id === 'cfgOwn') v.style.setProperty('--c', e.target.value); apply(true); } });
-  $('cfgGo').addEventListener('click', play); $('cfgHit').addEventListener('click', e => { e.stopPropagation(); play(); }); v.addEventListener('pointerdown', play);
-  apply(false);
-  if ('IntersectionObserver' in window) new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); setTimeout(play, 500); } }, { threshold: 0.6 }).observe(v);
+  if ('IntersectionObserver' in window) new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); setTimeout(() => { const k = mod('killfx'); play([k.style || 'marker'], k.color || '#FF3B3B', k.opacity != null ? k.opacity : .55, k.duration || 650); }, 900); } }, { threshold: 0.5 }).observe(dm);
 })();
