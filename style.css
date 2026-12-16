@@ -400,3 +400,7 @@ main > .phead { padding-top: 132px; }
 .cmp:has(.cmp-in:focus-visible) { outline: 2px solid var(--acc); outline-offset: 4px; }
 .cmp-note { margin-top: 14px; }
 @media (max-width: 560px) { .cmp { border-radius: 14px; } .cmp-tag { top: 10px; padding: 5px 10px; font-size: .75rem; } .cmp-tag.l { left: 10px; } .cmp-tag.r { right: 10px; } }
+
+.hero .cmp { margin-top: 0; border-radius: 22px 0 0 22px; border-right: 0; }
+.hero .cmp-note { padding-right: 20px; max-width: 62ch; }
+@media (max-width: 1100px) { .hero .cmp { border-radius: 20px; border-right: 1px solid var(--line2); } .hero .cmp-note { padding-right: 0; } }
