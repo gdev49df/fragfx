@@ -61,3 +61,19 @@
 
 // подсветка карточек за курсором
 document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
+
+// до и после: ползунок, один раз при появлении плавно проезжает
+(function () {
+  const box = document.getElementById('cmp'); if (!box) return;
+  const inp = box.querySelector('.cmp-in'), set = v => { box.style.setProperty('--p', v + '%'); inp.value = v; };
+  inp.addEventListener('input', () => { box.style.setProperty('--p', inp.value + '%'); touched = true; });
+  let touched = false, played = false;
+  ['pointerdown', 'keydown'].forEach(t => box.addEventListener(t, () => { touched = true; }));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver((es, ob) => {
+    if (!es[0].isIntersecting || played) return; played = true; ob.disconnect();
+    const t0 = performance.now(), D = 1500, ease = t => 1 - Math.pow(1 - t, 3);
+    const step = now => { if (touched) return; const t = Math.min(1, (now - t0) / D); set(+(96 - 34 * ease(t)).toFixed(1)); if (t < 1) requestAnimationFrame(step); };
+    set(96); requestAnimationFrame(step);
+  }, { threshold: 0.5 }).observe(box);
+})();
