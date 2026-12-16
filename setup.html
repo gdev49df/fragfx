@@ -18,16 +18,16 @@
 <body>
 <a class="skip" href="#main">К содержимому</a>
 <header class="top">
-  <a class="brand" href="index.html" aria-label="FragFX, на главную"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17191E"/><path d="M16 7l9 9-9 9-9-9z" fill="none" stroke="#8E9BFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.4" fill="#8E9BFF"/></svg>FragFX</a>
-  <nav aria-label="Разделы"><a href="features.html">Возможности</a><a href="setup.html" aria-current="page">Подключение</a><a href="safety.html">Безопасность</a><a href="faq.html">Вопросы</a><a href="support.html">Поддержка</a></nav>
-  <a class="btn btn-sm" href="download.html">Скачать</a>
+  <a class="brand" href="/" aria-label="FragFX, на главную"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17191E"/><path d="M16 7l9 9-9 9-9-9z" fill="none" stroke="#8E9BFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.4" fill="#8E9BFF"/></svg>FragFX</a>
+  <nav aria-label="Разделы"><a href="/features">Возможности</a><a href="/setup" aria-current="page">Подключение</a><a href="/safety">Безопасность</a><a href="/faq">Вопросы</a><a href="/support">Поддержка</a></nav>
+  <a class="btn btn-sm" href="/download">Скачать</a>
 </header>
 <main id="main">
 <section class="phead"><div class="wrap"><h1>Подключение</h1><p class="lead">От запуска программы до первых эффектов в игре. Обычно это занимает пару минут.</p></div></section>
 <section class="sec tight">
   <div class="wrap narrow-l">
     <ol class="steps big">
-      <li><h3>Скачайте и запустите FragFX</h3><p>Возьмите FragFX.exe на <a href="download.html">странице скачивания</a> и запустите его из обычной папки, не из архива. При первом запуске откроется мастер. Он найдёт CS2 и положит в её папку <code>cfg</code> небольшой файл <code>gamestate_integration_fragfx.cfg</code>. Если у вас несколько установок игры, мастер покажет список, выберите ту, где лежит <code>cs2.exe</code>.</p></li>
+      <li><h3>Скачайте и запустите FragFX</h3><p>Возьмите FragFX.exe на <a href="/download">странице скачивания</a> и запустите его из обычной папки, не из архива. При первом запуске откроется мастер. Он найдёт CS2 и положит в её папку <code>cfg</code> небольшой файл <code>gamestate_integration_fragfx.cfg</code>. Если у вас несколько установок игры, мастер покажет список, выберите ту, где лежит <code>cs2.exe</code>.</p></li>
       <li><h3>Перезапустите CS2</h3><p>Игра читает файл настроек только при запуске. Если она уже была открыта, закройте её полностью. В настройках видео выберите режим «Полноэкранный в окне»: поверх настоящего полного экрана прозрачные окна не отображаются.</p></li>
       <li><h3>Зайдите на карту</h3><p>Подойдёт «Тренировка» или «Бой насмерть». Подождите 10–15 секунд: индикатор CS2 вверху меню станет зелёным. Меню открывается правым Shift, в том числе поверх игры.</p></li>
       <li><h3>Включите нужные модули</h3><p>Каждый модуль включается переключателем в своей карточке. Кнопки «Показать» и «Пример» в карточках показывают, как панель выглядит, без матча. Положение панелей меняется в редакторе HUD.</p></li>
@@ -39,7 +39,7 @@
     <h2>Если не подключается</h2>
     <p class="after top0">В карточке Connect CS2 есть кнопка «Проверить подключение». Она проверяет порт, файл настроек, запущена ли игра и идут ли данные, а красная строка в результате показывает, на каком шаге обрыв.</p>
     <div class="tw"><table><thead><tr><th>Что видите</th><th>Причина</th><th>Что делать</th></tr></thead><tbody><tr><td>Индикатор CS2 серый</td><td>CS2 не присылает данные</td><td>Закройте CS2 полностью, запустите заново и зайдите на карту или в тренировку. В главном меню игры данные не приходят.</td></tr><tr><td>«Конфиг не создан» или не найден</td><td>Папка CS2 не определилась или нет прав записи</td><td>В карточке Connect CS2 нажмите «Указать папку вручную» и выберите game\csgo\cfg. Если запись не удалась, запустите FragFX от имени администратора.</td></tr><tr><td>Конфиг есть, данных нет</td><td>CS2 установлена в нескольких местах, игра читает другую папку</td><td>В карточке Connect CS2 выберите установку, где есть cs2.exe. В Steam: правая кнопка по CS2, «Свойства», «Установленные файлы», «Просмотреть», покажет настоящую папку.</td></tr><tr><td>Порт 31982 недоступен</td><td>Второй запущенный FragFX или другая программа занимает порт</td><td>Закройте лишние копии FragFX. Если порт занят другой программой, закройте её или перезагрузите компьютер.</td></tr><tr><td>Адрес 127.0.0.1:31982 в браузере не открывается</td><td>Антивирус или брандмауэр блокирует локальные соединения</td><td>Добавьте FragFX.exe в исключения антивируса. В браузере по этому адресу должна появиться надпись «FragFX GSI работает».</td></tr><tr><td>Панелей не видно в игре</td><td>Игра в настоящем полноэкранном режиме или выбран не тот монитор</td><td>Включите «Полноэкранный в окне», проверьте, что оверлей включён и выбран монитор с игрой (Настройки, Interface).</td></tr><tr><td>Панели стоят не там</td><td>Нестандартное разрешение или масштаб</td><td>Откройте редактор HUD (Настройки, Interface, «Открыть редактор») и перетащите панели на нужные места.</td></tr></tbody></table></div>
-    <p class="after">Не помогло? Нажмите в программе «Сообщить о проблеме» и отправьте отчёт в <a href="support.html">поддержку</a>.</p>
+    <p class="after">Не помогло? Нажмите в программе «Сообщить о проблеме» и отправьте отчёт в <a href="/support">поддержку</a>.</p>
   </div>
 </section>
 <section class="sec">
@@ -48,16 +48,16 @@
     <p class="after top0">В карточке Connect CS2 у нужной установки нажмите «Убрать»: файл настроек будет удалён из папки игры. Портативная программа удаляется вместе с файлом FragFX.exe, а её данные лежат в папке FragFX внутри <code>%APPDATA%</code>.</p>
   </div>
 </section>
-<section class="sec final"><div class="wrap"><h2>Попробуйте в следующем матче</h2><div class="cta"><a class="btn btn-main" href="download.html">Перейти к скачиванию</a><a class="btn btn-ghost" href="features.html">Все возможности</a></div></div></section>
+<section class="sec final"><div class="wrap"><h2>Попробуйте в следующем матче</h2><div class="cta"><a class="btn btn-main" href="/download">Перейти к скачиванию</a><a class="btn btn-ghost" href="/features">Все возможности</a></div></div></section>
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">
     <div>
-      <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17191E"/><path d="M16 7l9 9-9 9-9-9z" fill="none" stroke="#8E9BFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.4" fill="#8E9BFF"/></svg>FragFX</a>
+      <a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17191E"/><path d="M16 7l9 9-9 9-9-9z" fill="none" stroke="#8E9BFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.4" fill="#8E9BFF"/></svg>FragFX</a>
       <p class="foot-note">Независимая программа для Counter-Strike 2. Не связана с Valve. Counter-Strike 2 и CS2 являются товарными знаками Valve Corporation.</p>
     </div>
-    <div class="foot-col"><b>Программа</b><a href="features.html">Возможности</a><a href="download.html">Скачать</a><a href="setup.html">Подключение</a></div>
-    <div class="foot-col"><b>Помощь</b><a href="faq.html">Вопросы</a><a href="safety.html">Безопасность и данные</a><a href="support.html">Поддержка</a></div>
+    <div class="foot-col"><b>Программа</b><a href="/features">Возможности</a><a href="/download">Скачать</a><a href="/setup">Подключение</a></div>
+    <div class="foot-col"><b>Помощь</b><a href="/faq">Вопросы</a><a href="/safety">Безопасность и данные</a><a href="/support">Поддержка</a></div>
     <div class="foot-col"><b>Ссылки</b><a href="https://t.me/ssllxxxas" rel="noopener">Telegram</a><a href="https://github.com/gdev49df/fragfx" rel="noopener">GitHub</a><a href="https://github.com/gdev49df/fragfx/releases" rel="noopener">Все релизы</a></div>
   </div>
   <div class="wrap foot-bot">Разработано gDev</div>
