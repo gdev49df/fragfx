@@ -54,6 +54,48 @@
   </div>
 </section>
 
+<section class="sec cfg">
+  <div class="wrap">
+    <h2>Соберите свой эффект</h2>
+    <p class="sub">Выберите стиль и цвет, и эффект сразу покажется на экране. Те же настройки есть в программе: цвет, яркость и длительность.</p>
+    <div class="cfg-grid">
+      <div class="cfg-view brk" id="cfgv" style="--c:#FF3B3B;--a:.8;--d:700ms" aria-label="Предпросмотр эффекта убийства">
+        <img src="assets/game-before.webp" alt="Экран CS2 без программы" width="1600" height="900">
+        <div class="fxl fxl-edges" aria-hidden="true"></div>
+        <div class="fxl fxl-flash" aria-hidden="true"></div>
+        <div class="fxl fxl-ring" aria-hidden="true"><u></u><u></u></div>
+        <div class="fxl fxl-marker" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="cfg-x" aria-hidden="true"></div>
+        <button class="cfg-hit" id="cfgHit" type="button">Показать убийство</button>
+      </div>
+      <form class="cfg-ctl" id="cfgc" onsubmit="return false">
+        <fieldset><legend>Стиль</legend>
+          <div class="seg">
+            <label><input type="radio" name="st" value="marker" checked><span>Маркер</span></label>
+            <label><input type="radio" name="st" value="edges"><span>Виньетка</span></label>
+            <label><input type="radio" name="st" value="ring"><span>Кольцо</span></label>
+            <label><input type="radio" name="st" value="flash"><span>Засветка</span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Цвет</legend>
+          <div class="sw">
+            <label><input type="radio" name="col" value="#FF3B3B" checked><i style="--s:#FF3B3B"></i><span class="sr">Красный</span></label>
+            <label><input type="radio" name="col" value="#FFD24A"><i style="--s:#FFD24A"></i><span class="sr">Золотой</span></label>
+            <label><input type="radio" name="col" value="#3BDC75"><i style="--s:#3BDC75"></i><span class="sr">Зелёный</span></label>
+            <label><input type="radio" name="col" value="#4DB8FF"><i style="--s:#4DB8FF"></i><span class="sr">Голубой</span></label>
+            <label><input type="radio" name="col" value="#8E9BFF"><i style="--s:#8E9BFF"></i><span class="sr">Сиреневый</span></label>
+            <label><input type="radio" name="col" value="#FFFFFF"><i style="--s:#FFFFFF"></i><span class="sr">Белый</span></label>
+            <label class="own"><input type="color" id="cfgOwn" value="#FF3B3B" aria-label="Свой цвет"><span>Свой</span></label>
+          </div>
+        </fieldset>
+        <label class="rg"><span>Яркость <b id="vA">80%</b></span><input type="range" id="rA" min="20" max="100" value="80"></label>
+        <label class="rg"><span>Длительность <b id="vD">700 мс</b></span><input type="range" id="rD" min="300" max="1500" step="50" value="700"></label>
+        <button class="btn btn-main" id="cfgGo" type="button">Показать убийство</button>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section class="stats" aria-label="Коротко о программе">
   <div class="wrap stats-in">
     <div><b>1 файл</b><span>FragFX.exe, установка не нужна</span></div>

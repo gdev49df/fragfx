@@ -77,3 +77,29 @@ document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove'
     set(96); requestAnimationFrame(step);
   }, { threshold: 0.5 }).observe(box);
 })();
+
+// конфигуратор эффекта убийства
+(function () {
+  const v = document.getElementById('cfgv'); if (!v) return;
+  const $ = id => document.getElementById(id), form = $('cfgc');
+  let timer = 0, style = 'marker';
+  const play = () => {
+    v.classList.remove('go'); void v.offsetWidth;
+    v.className = v.className.replace(/\bs-\w+/g, '').trim() + ' s-' + style + ' go';
+  };
+  const apply = (replay) => {
+    style = form.querySelector('[name=st]:checked').value;
+    v.style.setProperty('--a', $('rA').value / 100); v.style.setProperty('--d', $('rD').value + 'ms');
+    $('vA').textContent = $('rA').value + '%'; $('vD').textContent = $('rD').value + ' мс';
+    clearTimeout(timer); if (replay) timer = setTimeout(play, 120);
+  };
+  form.addEventListener('change', e => {
+    if (e.target.name === 'col') { v.style.setProperty('--c', e.target.value); $('cfgOwn').value = e.target.value; }
+    if (e.target.id === 'cfgOwn') { v.style.setProperty('--c', e.target.value); form.querySelectorAll('[name=col]').forEach(r => r.checked = false); }
+    apply(true);
+  });
+  form.addEventListener('input', e => { if (e.target.id === 'rA' || e.target.id === 'rD' || e.target.id === 'cfgOwn') { if (e.target.id === 'cfgOwn') v.style.setProperty('--c', e.target.value); apply(true); } });
+  $('cfgGo').addEventListener('click', play); $('cfgHit').addEventListener('click', e => { e.stopPropagation(); play(); }); v.addEventListener('pointerdown', play);
+  apply(false);
+  if ('IntersectionObserver' in window) new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); setTimeout(play, 500); } }, { threshold: 0.6 }).observe(v);
+})();
