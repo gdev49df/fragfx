@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FragFX: свой HUD, эффекты убийств и статистика для CS2</title>
 <meta name="description" content="FragFX показывает эффекты убийств, экономику раунда, историю матчей и озвучку событий в Counter-Strike 2. Работает только через официальный Game State Integration, без читов.">
-<meta property="og:title" content="FragFX для CS2">
-<meta property="og:description" content="Эффекты убийств, экономика, история матчей и звуки событий. Без читов, через официальный Game State Integration.">
+<meta property="og:title" content="FragFX: свой HUD, эффекты убийств и статистика для CS2">
+<meta property="og:description" content="FragFX показывает эффекты убийств, экономику раунда, историю матчей и озвучку событий в Counter-Strike 2. Работает только через официальный Game State Integration, без читов.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0E0F12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317191E'/%3E%3Cpath d='M16 7l9 9-9 9-9-9z' fill='none' stroke='%238E9BFF' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%238E9BFF'/%3E%3C/svg%3E">
@@ -16,60 +16,34 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+<a class="skip" href="#main">К содержимому</a>
 <header class="top">
-  <a class="brand" href="#top" aria-label="FragFX, в начало">
-    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17191E"/><path d="M16 7l9 9-9 9-9-9z" fill="none" stroke="#8E9BFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.4" fill="#8E9BFF"/></svg>
-    FragFX
-  </a>
-  <nav aria-label="Разделы">
-    <a href="#features">Возможности</a>
-    <a href="#setup">Подключение</a>
-    <a href="#safe">Без читов</a>
-    <a href="#faq">Вопросы</a>
-  </nav>
-  <a class="btn btn-sm" href="https://github.com/gdev49df/fragfx/releases/latest" data-dl>Скачать</a>
+  <a class="brand" href="index.html" aria-label="FragFX, на главную"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17191E"/><path d="M16 7l9 9-9 9-9-9z" fill="none" stroke="#8E9BFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.4" fill="#8E9BFF"/></svg>FragFX</a>
+  <nav aria-label="Разделы"><a href="features.html">Возможности</a><a href="setup.html">Подключение</a><a href="safety.html">Безопасность</a><a href="faq.html">Вопросы</a><a href="support.html">Поддержка</a></nav>
+  <a class="btn btn-sm" href="download.html">Скачать</a>
 </header>
+<main id="main">
 
-<main id="top">
-
-<section class="hero">
+<section class="hero" id="top">
   <div class="wrap">
     <h1>Свой HUD для CS2. Без читов.</h1>
     <p class="lead">Эффекты убийств, экономика раунда, история матчей и озвучка событий поверх игры. Программа получает данные только от официального Game State Integration.</p>
     <div class="cta">
       <a class="btn btn-main" href="https://github.com/gdev49df/fragfx/releases/latest" data-dl>Скачать для Windows</a>
-      <a class="btn btn-ghost" href="#setup">Как подключить</a>
+      <a class="btn btn-ghost" href="setup.html">Как подключить</a>
     </div>
     <p class="fine">Windows 10 и 11. Один портативный файл FragFX.exe, установка не нужна.</p>
   </div>
-
   <div class="wrap wide">
     <div class="demo" id="demo" tabindex="0" role="application" aria-label="Демонстрация: нажмите на экран, чтобы получить убийство">
-      <div class="scene" aria-hidden="true">
-        <i class="sky"></i><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><i class="floor"></i>
-      </div>
+      <div class="scene" aria-hidden="true"><i class="sky"></i><i class="b b1"></i><i class="b b2"></i><i class="b b3"></i><i class="b b4"></i><i class="floor"></i></div>
       <div class="vig" id="vig" aria-hidden="true"></div>
-
-      <div class="panel hp" aria-hidden="true">
-        <div class="hp-n"><b id="hpn">100</b><span>здоровье</span></div>
-        <div class="bar"><i id="hpbar"></i></div>
-        <div class="ar"><span>броня</span><b>87</b></div>
-      </div>
-      <div class="panel eco" aria-hidden="true">
-        <div class="eco-m">$ 4 750</div>
-        <div class="eco-t">Полная закупка</div>
-      </div>
+      <div class="panel hp" aria-hidden="true"><div class="hp-n"><b id="hpn">100</b><span>здоровье</span></div><div class="bar"><i id="hpbar"></i></div><div class="ar"><span>броня</span><b>87</b></div></div>
+      <div class="panel eco" aria-hidden="true"><div class="eco-m">$ 4 750</div><div class="eco-t">Полная закупка</div></div>
       <div class="panel kc" aria-hidden="true">Убийств за раунд <b id="kc">0</b></div>
-
       <div class="xhair" id="xhair" aria-hidden="true"><i></i><i></i><i></i><i></i><u id="ring"></u></div>
       <div class="announce" id="ann" aria-live="polite"></div>
-
-      <div class="death" id="death" aria-hidden="true">
-        <b>Итог раунда</b>
-        <span id="dsum">Убийств: 0</span>
-      </div>
-
+      <div class="death" id="death" aria-hidden="true"><b>Итог раунда</b><span id="dsum">Убийств: 0</span></div>
       <div class="hint" id="hint">Нажмите на экран</div>
     </div>
     <div class="demo-ctl">
@@ -81,48 +55,16 @@
   </div>
 </section>
 
-<section class="sec" id="features">
-  <div class="wrap split">
-    <div class="split-h">
-      <h2>Что есть в программе</h2>
-      <p>Каждый модуль включается отдельно. Панели можно перетащить мышью, поменять размер и прозрачность.</p>
+<section class="sec">
+  <div class="wrap">
+    <h2>Главное в программе</h2>
+    <div class="quad">
+      <a class="q" href="features.html#effects"><h3>Эффекты и озвучка</h3><p>Маркер, кольца и виньетка при убийстве, метка эйса и отдельные звуки от первой крови до рампейджа.</p><span class="more">Подробнее</span></a>
+      <a class="q" href="features.html#hud"><h3>HUD поверх игры</h3><p>Здоровье, экономика, счёт раундов и подсказки. Каждую панель можно перетащить и убрать.</p><span class="more">Подробнее</span></a>
+      <a class="q" href="features.html#stats"><h3>Статистика и тренировка</h3><p>Сессия, история матчей, цели, таймер и свой локальный сервер с ботами.</p><span class="more">Подробнее</span></a>
+      <a class="q" href="features.html#style"><h3>Оформление</h3><p>Цвета, стеклянные карточки, обои из картинки или видео и семь шрифтов.</p><span class="more">Подробнее</span></a>
     </div>
-    <ul class="index">
-      <li>
-        <h3>Эффекты убийств</h3>
-        <p>Маркер попадания, кольца и виньетка. Эффект растёт в серии убийств, а за пять убийств в раунде появляется метка эйса.</p>
-      </li>
-      <li>
-        <h3>Озвучка событий</h3>
-        <p>Отдельный звук для первого убийства, дубля, трипла, серии и рампейджа. У каждого события свой переключатель и громкость, можно подставить свой файл.</p>
-      </li>
-      <li>
-        <h3>Экономика и подсказки раунда</h3>
-        <p>Деньги, совет на закупку и бонус за проигрыш. Напоминания про броню, патроны и время раунда. В подсказках нет данных о противниках.</p>
-      </li>
-      <li>
-        <h3>Здоровье, броня и итог раунда</h3>
-        <p>Компактные полосы у прицела и карточка после смерти: убийства, хедшоты и урон за раунд.</p>
-      </li>
-      <li>
-        <h3>История матчей и цели</h3>
-        <p>Сессия, K/D, процент хедшотов, график по матчам, цели на день и таймер игровой сессии.</p>
-      </li>
-      <li>
-        <h3>Темы, обои и шрифты</h3>
-        <p>Цвета, скругление, стеклянные карточки и обои из картинки или видео. Семь шрифтов на выбор.</p>
-      </li>
-      <li>
-        <h3>Код настроек</h3>
-        <p>Весь набор настроек превращается в короткий код вида FRAG-XXXX-XXXX-XXXX, которым можно поделиться с другом. Пароли и пути к файлам в код не попадают.</p>
-      </li>
-      <li>
-        <h3>Локальный сервер для тренировки</h3>
-        <p>Запуск своего сервера CS2 с картой, режимом и ботами из окна программы, чтобы проверить эффекты без матча.</p>
-      </li>
-    </ul>
   </div>
-
   <div class="wrap wide shots">
     <figure class="shot s1"><img src="assets/menu-visuals.webp" alt="Меню FragFX: настройки эффекта убийства" width="1184" height="760"></figure>
     <figure class="shot s2"><img src="assets/menu-hud.webp" alt="Меню FragFX: модули HUD, экономика и подсказки раунда" width="1184" height="760"></figure>
@@ -130,101 +72,46 @@
   </div>
 </section>
 
-<section class="sec alt" id="setup">
+<section class="sec alt">
   <div class="wrap">
     <h2>Подключение за три шага</h2>
     <ol class="steps">
-      <li>
-        <h3>Скачайте и запустите</h3>
-        <p>Откройте FragFX.exe. Мастер первого запуска найдёт CS2 и положит небольшой файл настроек в её папку. Если игр несколько, выберите нужную в списке.</p>
-      </li>
-      <li>
-        <h3>Перезапустите CS2</h3>
-        <p>Игра читает файл настроек только при запуске. В видеонастройках выберите режим «Полноэкранный в окне», иначе панели не появятся поверх игры.</p>
-      </li>
-      <li>
-        <h3>Зайдите на карту</h3>
-        <p>Подойдёт тренировка или бой насмерть. Индикатор CS2 вверху меню станет зелёным. Меню открывается правым Shift.</p>
-      </li>
+      <li><h3>Скачайте и запустите</h3><p>Мастер первого запуска найдёт CS2 и положит небольшой файл настроек в её папку.</p></li>
+      <li><h3>Перезапустите CS2</h3><p>Игра читает файл только при запуске. Включите режим «Полноэкранный в окне».</p></li>
+      <li><h3>Зайдите на карту</h3><p>Подойдёт тренировка. Индикатор CS2 в меню станет зелёным, меню открывается правым Shift.</p></li>
     </ol>
-    <p class="after">Не подключается? В программе есть кнопка «Проверить подключение»: она покажет, на каком шаге обрыв.</p>
+    <p class="after"><a href="setup.html">Подробная инструкция и решение проблем</a></p>
   </div>
 </section>
 
-<section class="sec" id="safe">
-  <div class="wrap">
-    <h2>Что программа делает, а что нет</h2>
-    <div class="two">
-      <div>
-        <h3>Делает</h3>
-        <ul class="plain">
-          <li>Получает данные от игры через Game State Integration: ваше здоровье, деньги, оружие, фазу раунда и счёт.</li>
-          <li>Рисует панели в прозрачном окне поверх игры.</li>
-          <li>Хранит статистику и настройки на вашем компьютере.</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Не делает</h3>
-        <ul class="plain">
-          <li>Не читает память игры и ничего в неё не внедряет.</li>
-          <li>Не показывает позиции и данные противников, нет подсветки и прицеливания.</li>
-          <li>Не меняет файлы игры. Записывает только файл настроек Game State Integration в папку cfg, а autoexec.cfg (с резервной копией) и server.cfg (на время локального сервера) только по вашей кнопке.</li>
-        </ul>
-      </div>
-    </div>
-    <p class="after">FragFX независимая программа и никак не связана с Valve. Counter-Strike 2 и CS2 являются товарными знаками Valve Corporation.</p>
-  </div>
-</section>
-
-<section class="sec alt" id="faq">
-  <div class="wrap narrow">
-    <h2>Вопросы</h2>
-    <details>
-      <summary>Это безопасно для аккаунта?</summary>
-      <p>Game State Integration предоставляет сама Valve для оверлеев и трансляций, и FragFX не использует ничего сверх него. Гарантий от имени Valve дать нельзя, поэтому в программе нет ни чтения памяти, ни внедрения, ни функций, дающих преимущество.</p>
-    </details>
-    <details>
-      <summary>Windows показывает предупреждение при запуске</summary>
-      <p>Файл не имеет цифровой подписи издателя, поэтому SmartScreen может предупредить о неизвестной программе. Нажмите «Подробнее», затем «Выполнить в любом случае». Скачивайте программу только с этой страницы или из раздела релизов на GitHub.</p>
-    </details>
-    <details>
-      <summary>Панелей не видно в игре</summary>
-      <p>Включите в CS2 режим «Полноэкранный в окне» (оконный без рамки). Поверх настоящего полного экрана прозрачные окна не отображаются. Проверьте также, что включён пункт «Оверлей» и выбран монитор, на котором запущена игра.</p>
-    </details>
-    <details>
-      <summary>Индикатор CS2 остаётся серым</summary>
-      <p>Закройте CS2 полностью, запустите заново и зайдите на карту или в тренировку. В главном меню игры данные не приходят. Если CS2 установлена на другом диске, выберите её папку в карточке «Connect CS2» и нажмите «Проверить подключение».</p>
-    </details>
-    <details>
-      <summary>Как поделиться настройками?</summary>
-      <p>В карточке «Share Config» нажмите «Скопировать код» и отправьте его другу. Он вставит код в поле импорта. Короткий код хранится на сервере 90 дней, а если сервер недоступен, программа сделает длинный код, который работает без интернета.</p>
-    </details>
-    <details>
-      <summary>Куда писать об ошибках?</summary>
-      <p>В Telegram <a href="https://t.me/ssllxxxas" rel="noopener">@ssllxxxas</a>. В программе есть кнопка «Сообщить о проблеме»: она копирует отчёт с версией, системой и результатом проверки подключения, без паролей и личных файлов.</p>
-    </details>
-  </div>
-</section>
-
-<section class="sec final">
-  <div class="wrap">
-    <h2>Попробуйте в следующем матче</h2>
-    <div class="cta">
-      <a class="btn btn-main" href="https://github.com/gdev49df/fragfx/releases/latest" data-dl>Скачать для Windows</a>
-      <a class="btn btn-ghost" href="https://t.me/ssllxxxas" rel="noopener">Написать в Telegram</a>
+<section class="sec">
+  <div class="wrap split">
+    <div class="split-h"><h2>Без читов, прозрачно</h2><p>Программа показывает только ваши собственные данные из игры.</p></div>
+    <div>
+      <ul class="plain">
+        <li>Данные приходят через официальный Game State Integration на ваш компьютер, на адрес 127.0.0.1.</li>
+        <li>Память игры не читается, в игру ничего не внедряется.</li>
+        <li>Позиций и данных противников нет, подсветки и прицеливания тоже.</li>
+      </ul>
+      <p class="after"><a href="safety.html">Что хранится, какие файлы меняются и куда программа обращается по сети</a></p>
     </div>
   </div>
 </section>
+<section class="sec final"><div class="wrap"><h2>Попробуйте в следующем матче</h2><div class="cta"><a class="btn btn-main" href="download.html">Перейти к скачиванию</a><a class="btn btn-ghost" href="features.html">Все возможности</a></div></div></section>
 
 </main>
-
 <footer class="foot">
-  <div class="wrap">
-    <span>Разработано gDev</span>
-    <span class="links"><a href="https://t.me/ssllxxxas" rel="noopener">Telegram</a><a href="https://github.com/gdev49df/fragfx" rel="noopener">GitHub</a></span>
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17191E"/><path d="M16 7l9 9-9 9-9-9z" fill="none" stroke="#8E9BFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.4" fill="#8E9BFF"/></svg>FragFX</a>
+      <p class="foot-note">Независимая программа для Counter-Strike 2. Не связана с Valve. Counter-Strike 2 и CS2 являются товарными знаками Valve Corporation.</p>
+    </div>
+    <div class="foot-col"><b>Программа</b><a href="features.html">Возможности</a><a href="download.html">Скачать</a><a href="setup.html">Подключение</a></div>
+    <div class="foot-col"><b>Помощь</b><a href="faq.html">Вопросы</a><a href="safety.html">Безопасность и данные</a><a href="support.html">Поддержка</a></div>
+    <div class="foot-col"><b>Ссылки</b><a href="https://t.me/ssllxxxas" rel="noopener">Telegram</a><a href="https://github.com/gdev49df/fragfx" rel="noopener">GitHub</a><a href="https://github.com/gdev49df/fragfx/releases" rel="noopener">Все релизы</a></div>
   </div>
+  <div class="wrap foot-bot">Разработано gDev</div>
 </footer>
-
 <script src="app.js"></script>
 </body>
 </html>

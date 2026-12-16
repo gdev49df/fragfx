@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Безопасность и данные FragFX</title>
+<meta name="description" content="Как FragFX работает через Game State Integration, какие файлы меняет, что хранит и куда обращается по сети. Без чтения памяти и без читов.">
+<meta property="og:title" content="Безопасность и данные FragFX">
+<meta property="og:description" content="Как FragFX работает через Game State Integration, какие файлы меняет, что хранит и куда обращается по сети. Без чтения памяти и без читов.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E0F12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317191E'/%3E%3Cpath d='M16 7l9 9-9 9-9-9z' fill='none' stroke='%238E9BFF' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%238E9BFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="FragFX, на главную"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17191E"/><path d="M16 7l9 9-9 9-9-9z" fill="none" stroke="#8E9BFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.4" fill="#8E9BFF"/></svg>FragFX</a>
+  <nav aria-label="Разделы"><a href="features.html">Возможности</a><a href="setup.html">Подключение</a><a href="safety.html" aria-current="page">Безопасность</a><a href="faq.html">Вопросы</a><a href="support.html">Поддержка</a></nav>
+  <a class="btn btn-sm" href="download.html">Скачать</a>
+</header>
+<main id="main">
+<section class="phead"><div class="wrap"><h1>Безопасность и данные</h1><p class="lead">Что программа делает, что она не делает, какие файлы меняет и куда обращается по сети.</p></div></section>
+<section class="sec tight" id="how">
+  <div class="wrap split">
+    <div class="split-h"><h2>Как это работает</h2><p>Game State Integration предоставляет сама Valve для оверлеев и трансляций.</p></div>
+    <div>
+      <p class="body">Небольшой файл настроек в папке игры просит CS2 отправлять на ваш компьютер сведения о текущем матче. FragFX принимает их на адресе 127.0.0.1 и рисует панели в прозрачном окне поверх игры. Из этих сведений программа использует здоровье, броню, деньги, оружие, счёт, фазу раунда и вашу статистику за матч.</p>
+      <div class="two inner">
+        <div><h3>Делает</h3><ul class="plain"><li>Принимает данные GSI на вашем компьютере.</li><li>Рисует панели и играет звуки по событиям.</li><li>Хранит настройки и статистику у вас.</li><li>Пишет только файлы, перечисленные ниже.</li></ul></div>
+        <div><h3>Не делает</h3><ul class="plain"><li>Не читает память игры и ничего в неё не внедряет.</li><li>Не показывает позиции и данные противников.</li><li>Не подсвечивает цели и не помогает целиться.</li><li>Не изменяет исполняемые файлы и ресурсы игры.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec alt" id="files">
+  <div class="wrap split">
+    <div class="split-h"><h2>Какие файлы меняет</h2></div>
+    <ul class="index">
+      <li><h3>gamestate_integration_fragfx.cfg</h3><p>Один файл в папке <code>game\csgo\cfg</code>. Создаётся при подключении и удаляется кнопкой «Убрать» в карточке Connect CS2.</p></li>
+      <li><h3>autoexec.cfg</h3><p>Только если вы нажали «Записать в autoexec.cfg». Программа добавляет отдельный отмеченный блок и сохраняет исходный файл рядом как резервную копию. Блок убирается кнопкой «Убрать блок».</p></li>
+      <li><h3>server.cfg</h3><p>Только на время работы локального сервера: программа записывает отмеченный блок с настройками ботов и убирает его при остановке.</p></li>
+      <li><h3>Данные программы</h3><p>Настройки, история матчей и скачанные обои лежат в папке FragFX внутри <code>%APPDATA%</code>. Наружу они не отправляются.</p></li>
+    </ul>
+  </div>
+</section>
+<section class="sec" id="network">
+  <div class="wrap split">
+    <div class="split-h"><h2>Сетевые обращения</h2><p>Всё, куда программа может обратиться, перечислено здесь. Остальное работает без интернета.</p></div>
+    <ul class="index"><li><h3>Game State Integration</h3><p>Игра отправляет данные на 127.0.0.1:31982, то есть на ваш же компьютер. Наружу эти данные не уходят.</p></li><li><h3>GitHub</h3><p>Проверка обновлений обращается к публичному списку релизов репозитория gdev49df/fragfx. Личные данные не передаются.</p></li><li><h3>Код настроек</h3><p>Только при экспорте и импорте кода FRAG-…: набор настроек (без паролей, ключей и путей к файлам) отправляется в сервис на Cloudflare и хранится 90 дней. Если сервис недоступен, программа делает длинный код локально, без интернета.</p></li><li><h3>Groq</h3><p>Только если вы сами включили ИИ-совет на закупке и ввели свой ключ. Запрос уходит один раз за раунд и содержит ваши деньги, броню и оружие. Данных о противниках в нём нет.</p></li><li><h3>Обои с YouTube</h3><p>Если вы вставили ссылку на видео YouTube, программа скачивает загрузчик yt-dlp с GitHub и само видео на ваш компьютер. Используйте только видео, которые вам разрешено скачивать.</p></li><li><h3>Discord и OBS</h3><p>Работают только с вашими установленными Discord и OBS на этом же компьютере. Пароль от OBS в код настроек не попадает.</p></li></ul>
+  </div>
+</section>
+<section class="sec alt" id="rules">
+  <div class="wrap split">
+    <div class="split-h"><h2>Турниры и платформы</h2></div>
+    <div>
+      <p class="body">Правила разных платформ и турниров отличаются, и FragFX их не определяет. Сторонние таймеры бомбы и некоторые оверлеи запрещены на ряде платформ (например, FACEIT и ESEA) и на турнирах. Перед такими матчами выключайте модуль Bomb Timer, а при сомнениях сверяйтесь с правилами площадки или организатора.</p>
+      <p class="body">Гарантий от имени Valve или других платформ дать нельзя. Поэтому в программе нет ничего сверх официального Game State Integration, и её независимость от Valve указана в мастере, в разделе «О программе» и на этом сайте.</p>
+    </div>
+  </div>
+</section>
+<section class="sec final"><div class="wrap"><h2>Остались вопросы?</h2><div class="cta"><a class="btn btn-main" href="faq.html">Вопросы и ответы</a><a class="btn btn-ghost" href="support.html">Написать в поддержку</a></div></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17191E"/><path d="M16 7l9 9-9 9-9-9z" fill="none" stroke="#8E9BFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.4" fill="#8E9BFF"/></svg>FragFX</a>
+      <p class="foot-note">Независимая программа для Counter-Strike 2. Не связана с Valve. Counter-Strike 2 и CS2 являются товарными знаками Valve Corporation.</p>
+    </div>
+    <div class="foot-col"><b>Программа</b><a href="features.html">Возможности</a><a href="download.html">Скачать</a><a href="setup.html">Подключение</a></div>
+    <div class="foot-col"><b>Помощь</b><a href="faq.html">Вопросы</a><a href="safety.html">Безопасность и данные</a><a href="support.html">Поддержка</a></div>
+    <div class="foot-col"><b>Ссылки</b><a href="https://t.me/ssllxxxas" rel="noopener">Telegram</a><a href="https://github.com/gdev49df/fragfx" rel="noopener">GitHub</a><a href="https://github.com/gdev49df/fragfx/releases" rel="noopener">Все релизы</a></div>
+  </div>
+  <div class="wrap foot-bot">Разработано gDev</div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
