@@ -894,3 +894,5 @@ summary:hover::after, details[open] summary::after { opacity: 1; }
 .fgrp::before, .fqg::before { -webkit-mask-image: linear-gradient(to bottom, #000, transparent), linear-gradient(to right, transparent, #000 28%); mask-image: linear-gradient(to bottom, #000, transparent), linear-gradient(to right, transparent, #000 28%); -webkit-mask-composite: source-in; mask-composite: intersect; }
 /* group top line: a real 1px border with gradient, so it stays straight at any zoom */
 .fgrp, .fqg { background: none; border-top: 1px solid transparent; border-image: linear-gradient(90deg, var(--g), rgba(var(--gr), 0) 45%) 1 / 1px 0 0 0 / 0; }
+/* features: no small accent dash above group headings */
+.fgrp h2::before { content: none; display: none; }
