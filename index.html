@@ -18,11 +18,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://fx.gdev.uk/">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="alternate" hreflang="ru" href="https://fx.gdev.uk/">
+<link rel="alternate" hreflang="en" href="https://fx.gdev.uk/en/">
+<link rel="alternate" hreflang="x-default" href="https://fx.gdev.uk/">
 <meta name="theme-color" content="#0E0F12">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317191E'/%3E%3Cpath d='M16 7l9 9-9 9-9-9z' fill='none' stroke='%238E9BFF' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%238E9BFF'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Tektur:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,7 +32,7 @@
 <header class="top">
   <a class="brand" href="/" aria-label="FragFX, на главную"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17191E"/><path d="M16 7l9 9-9 9-9-9z" fill="none" stroke="#8E9BFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.4" fill="#8E9BFF"/></svg>FragFX</a>
   <nav aria-label="Разделы"><a href="/features">Возможности</a><a href="/setup">Подключение</a><a href="/safety">Безопасность</a><a href="/faq">Вопросы</a><a href="/support">Поддержка</a></nav>
-  <a class="btn btn-sm" href="/download">Скачать</a>
+  <a class="btn btn-sm" href="/download">Скачать</a><a class="lang" href="/en/" hreflang="en" lang="en" title="English version">EN</a>
 </header>
 <main id="main">
 
@@ -114,25 +116,23 @@
   </div>
 </section>
 
-<section class="sec">
-  <div class="wrap split">
-    <div class="split-h"><h2>Что нового</h2><p>Программа обновляется, а проверить новую версию можно прямо в её меню, в карточке «Поддержка и о программе».</p></div>
-    <ol class="log">
-      <li><b>2.31</b><div><h3>Уровень компьютера</h3><p>Новая настройка: слабый, средний, мощный или авто. На слабых ПК меньше нагрузка на процессор.</p></div></li>
-      <li><b>2.30</b><div><h3>Экономика с ИИ-советом</h3><p>Совет учитывает оружие, броню и счёт, работает в напарниках и других режимах. Ключ ИИ вводить не нужно.</p></div></li>
-      <li><b>2.29</b><div><h3>Поддержка и обновления</h3><p>Карточка с проверкой обновлений и кнопкой «Сообщить о проблеме», которая собирает отчёт за вас.</p></div></li>
-      <li><b>2.28</b><div><h3>Мастер первого запуска</h3><p>Находит все установки CS2, в том числе на другом диске, и ставит файл подключения куда нужно.</p></div></li>
-    </ol>
+<section class="sec tight vnow-sec">
+  <div class="wrap">
+    <a class="vnow" href="/versions">
+      <span class="vnow-v" id="vnowTag">v2.32</span>
+      <span class="vnow-t"><b>Последняя версия</b><span id="vnowTxt">Boost CS2, уровень компьютера, экономика с ИИ-советом, мастер первого запуска.</span></span>
+      <span class="vnow-go">Все версии</span>
+    </a>
   </div>
 </section>
 
-<section class="sec alt">
+<section class="sec tight">
   <div class="wrap">
     <h2>Подключение за три шага</h2>
-    <ol class="steps">
-      <li><h3>Скачайте и запустите</h3><p>Мастер первого запуска найдёт CS2 и положит небольшой файл настроек в её папку.</p></li>
-      <li><h3>Перезапустите CS2</h3><p>Игра читает файл только при запуске. Включите режим «Полноэкранный в окне».</p></li>
-      <li><h3>Зайдите на карту</h3><p>Подойдёт тренировка. Индикатор CS2 в меню станет зелёным, меню открывается правым Shift.</p></li>
+    <ol class="steps mini">
+      <li><h3>Скачайте и запустите</h3><p>Мастер найдёт CS2 и положит небольшой файл настроек в её папку.</p></li>
+      <li><h3>Перезапустите CS2</h3><p>Игра читает файл только при запуске. Нужен режим «Полноэкранный в окне».</p></li>
+      <li><h3>Зайдите на карту</h3><p>Индикатор CS2 в меню станет зелёным. Меню открывается правым Shift.</p></li>
     </ol>
     <p class="after"><a href="/setup">Подробная инструкция и решение проблем</a></p>
   </div>
@@ -147,7 +147,7 @@
         <li>Память игры не читается, в игру ничего не внедряется.</li>
         <li>Позиций и данных противников нет, подсветки и прицеливания тоже.</li>
       </ul>
-      <p class="after"><a href="/safety">Что хранится, какие файлы меняются и куда программа обращается по сети</a></p>
+      <p class="after"><a href="/safety">Что хранится, какие файлы меняются и куда программа обращается по сети</a> · <a href="/download#verify">Как проверить файл по контрольной сумме</a></p>
     </div>
   </div>
 </section>
@@ -161,7 +161,7 @@
       <p class="foot-note">Независимая программа для Counter-Strike 2. Не связана с Valve. Counter-Strike 2 и CS2 являются товарными знаками Valve Corporation.</p>
     </div>
     <div class="foot-col"><b>Программа</b><a href="/features">Возможности</a><a href="/download">Скачать</a><a href="/setup">Подключение</a></div>
-    <div class="foot-col"><b>Помощь</b><a href="/faq">Вопросы</a><a href="/safety">Безопасность и данные</a><a href="/support">Поддержка</a></div>
+    <div class="foot-col"><b>Помощь</b><a href="/faq">Вопросы</a><a href="/safety">Безопасность и данные</a><a href="/versions">Версии</a><a href="/support">Поддержка</a></div>
     <div class="foot-col"><b>Ссылки</b><a href="https://t.me/ssllxxxas" rel="noopener">Telegram</a><a href="https://github.com/gdev49df/fragfx" rel="noopener">GitHub</a><a href="https://github.com/gdev49df/fragfx/releases" rel="noopener">Все релизы</a></div>
   </div>
   <div class="wrap foot-bot">Разработано gDev</div>

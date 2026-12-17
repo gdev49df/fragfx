@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(/^https?:/.test(location.protocol)&&/\.html$/.test(location.pathname)&&!/\/404\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/(^|\/)index\.html$/,"$1").replace(/\.html$/,"")+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FragFX: your own HUD, kill effects and stats for CS2</title>
+<meta name="description" content="FragFX shows kill effects, round economy, match history and event sounds in Counter-Strike 2. It works only through the official Game State Integration.">
+<meta property="og:title" content="FragFX: your own HUD, kill effects and stats for CS2">
+<meta property="og:description" content="FragFX shows kill effects, round economy, match history and event sounds in Counter-Strike 2. It works only through the official Game State Integration.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FragFX">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://fx.gdev.uk/en/">
+<meta property="og:image" content="https://fx.gdev.uk/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fx.gdev.uk/en/">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="alternate" hreflang="ru" href="https://fx.gdev.uk/">
+<link rel="alternate" hreflang="en" href="https://fx.gdev.uk/en/">
+<link rel="alternate" hreflang="x-default" href="https://fx.gdev.uk/">
+<meta name="theme-color" content="#0E0F12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317191E'/%3E%3Cpath d='M16 7l9 9-9 9-9-9z' fill='none' stroke='%238E9BFF' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%238E9BFF'/%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/en/" aria-label="FragFX, go to the home page"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17191E"/><path d="M16 7l9 9-9 9-9-9z" fill="none" stroke="#8E9BFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.4" fill="#8E9BFF"/></svg>FragFX</a>
+  <nav aria-label="Sections"><a href="/en/features">Features</a><a href="/en/setup">Setup</a><a href="/en/safety">Safety</a><a href="/en/faq">FAQ</a><a href="/en/support">Support</a></nav>
+  <a class="btn btn-sm" href="/en/download">Download</a><a class="lang" href="/" hreflang="ru" lang="ru" title="Русская версия">RU</a>
+</header>
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"><img src="/assets/hero-bg.webp" alt="" width="1920" height="1080" fetchpriority="high"></div>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <h1>Your own HUD for CS2.</h1>
+      <p class="lead">Kill effects, round economy, match history and event sounds over the game. The program gets data only from the official Game State Integration and shows your own numbers.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="https://github.com/gdev49df/fragfx/releases/latest" data-dl>Download for Windows</a>
+        <a class="btn btn-glass" href="/en/setup">How to connect</a>
+      </div>
+      <p class="fine">Windows 10 and 11. One portable FragFX.exe file, no installation needed.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec ba">
+  <div class="wrap">
+    <h2>Before and after</h2>
+    <p class="sub">On the left, the game with FragFX panels: economy, kill counter, round result and bomb timer. On the right, the same game without the program. Drag the slider.</p>
+    <div class="cmp brk" id="cmp" style="--p:62%">
+      <img class="cmp-a" src="/assets/game-before.webp" alt="The CS2 screen without the program" width="1920" height="1080">
+      <img class="cmp-b" src="/assets/game-after.webp" alt="The same CS2 screen with FragFX panels: economy, kill counter, bomb timer and round result" width="1920" height="1080">
+      <span class="cmp-tag l">After</span><span class="cmp-tag r">Before</span>
+      <i class="cmp-bar" aria-hidden="true"><b></b></i>
+      <input class="cmp-in" type="range" min="0" max="100" value="62" step="0.1" aria-label="Comparison: before and after FragFX">
+    </div>
+    <p class="fine cmp-note">A screenshot of the CS2 menu, panels are shown with test data. FragFX is not affiliated with Valve.</p>
+  </div>
+</section>
+
+<section class="sec cfg" id="menu">
+  <div class="wrap">
+    <h2>The program menu, right here</h2>
+    <p class="sub">This is the real FragFX menu running in the browser. Turn modules on, drag sliders, change themes and fonts. The “Kill” and “Ace” buttons show the effect over the window. The stats here are sample data, and settings stay only in your browser. The program’s interface is in Russian for now.</p>
+    <div class="dm" id="dm" style="--c:#FF3B3B;--a:.55;--d:650ms">
+      <div class="dm-win"><iframe src="/demo/" title="FragFX menu" loading="lazy"></iframe></div>
+      <div class="fxl fxl-edges" aria-hidden="true"></div>
+      <div class="fxl fxl-flash" aria-hidden="true"></div>
+      <div class="fxl fxl-ring" aria-hidden="true"><u></u><u></u></div>
+      <div class="fxl fxl-marker" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="dm-tip" id="dmTip" aria-live="polite"></div>
+    </div>
+    <p class="dm-note">The demo works without installation and sends nothing. File features (sounds, your own wallpapers, starting a server, Windows optimization) work only in the program itself.</p>
+  </div>
+</section>
+
+<section class="stats" aria-label="About the program in brief">
+  <div class="wrap stats-in">
+    <div><b>1 file</b><span>FragFX.exe, no installation needed</span></div>
+    <div><b>7 fonts</b><span>and your own font file</span></div>
+    <div><b>5 modes</b><span>of the local server with bots</span></div>
+    <div><b>127.0.0.1</b><span>game data does not leave your computer</span></div>
+  </div>
+</section>
+
+<section class="sec fxlive">
+  <div class="wrap">
+    <h2>This is how the effects look</h2>
+    <p class="sub">Each one can be turned on separately, with its own color, brightness and duration.</p>
+    <div class="fx-grid">
+      <figure class="fx"><div class="fx-scr fx-marker"><img src="/assets/fx-rifle.webp" alt="" class="fx-img" width="932" height="974" loading="lazy"><i></i><i></i><i></i><i></i></div><figcaption><b>Hit marker</b><span>Four ticks by the crosshair flash on a kill.</span></figcaption></figure>
+      <figure class="fx"><div class="fx-scr fx-edges"><img src="/assets/fx-bomb.webp" alt="" class="fx-img" width="932" height="974" loading="lazy"><i></i></div><figcaption><b>Edge vignette</b><span>A colored glow along the screen edges, with adjustable strength and color.</span></figcaption></figure>
+      <figure class="fx"><div class="fx-scr fx-ring"><img src="/assets/fx-pistol.webp" alt="" class="fx-img" width="932" height="974" loading="lazy"><u></u><u></u></div><figcaption><b>Ring</b><span>An expanding ring from the center of the crosshair.</span></figcaption></figure>
+      <figure class="fx"><div class="fx-scr fx-ace"><img src="/assets/fx-knife.webp" alt="" class="fx-img" width="1252" height="980" loading="lazy"><u></u><u></u><u></u><u></u><u></u></div><figcaption><b>Ace mark</b><span>For five kills in a round, golden rings appear.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>The essentials</h2>
+    <div class="bento">
+      <a class="card c-fx" href="/en/features#effects"><div class="c-t"><h3>Effects and sounds</h3><p>Marker, rings and vignette on a kill, the ace mark and separate sounds from first blood to rampage.</p></div><figure class="shot"><img src="/assets/menu-visuals.webp" alt="FragFX menu: kill effect settings" width="1184" height="760"></figure></a>
+      <a class="card c-hud" href="/en/features#hud"><div class="c-t"><h3>HUD over the game</h3><p>Health, economy, round score and hints. Every panel can be dragged and resized.</p></div><div class="mini-hud" aria-hidden="true"><div class="mh-row"><span class="mh-hp"><i></i>100</span><span class="mh-ar"><i></i>100</span><span class="mh-sc"><b>7</b><em>:</em><b>5</b></span></div><div class="mh-money">$ 4 750</div><div class="mh-tip">Full buy: AK-47, armor and grenades</div></div></a>
+      <a class="card c-st" href="/en/features#stats"><div class="c-t"><h3>Stats and training</h3><p>Session, match history, goals, a timer and your own local server with bots.</p></div><div class="mini-st" aria-hidden="true"><div class="ms-tiles"><div><b>1.42</b><span>K/D</span></div><div><b>54%</b><span>Headshots</span></div><div><b>3</b><span>MVP</span></div></div><div class="ms-bars"><i style="height:46%"></i><i style="height:62%"></i><i style="height:38%"></i><i style="height:70%"></i><i style="height:54%"></i><i style="height:80%"></i><i style="height:58%"></i><i class="hot" style="height:92%"></i></div></div></a>
+      <a class="card c-sty" href="/en/features#style"><div class="c-t"><h3>Appearance</h3><p>Colors, glass cards, wallpapers from a picture or video and seven fonts.</p></div><figure class="shot"><img src="/assets/menu-themes.webp" alt="FragFX menu: themes, glass and wallpapers" width="1184" height="760"></figure></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight vnow-sec">
+  <div class="wrap">
+    <a class="vnow" href="/en/versions">
+      <span class="vnow-v" id="vnowTag">v2.32</span>
+      <span class="vnow-t"><b>Latest version</b><span id="vnowTxt">Boost CS2, computer level, economy with an AI tip, first-run wizard.</span></span>
+      <span class="vnow-go">All versions</span>
+    </a>
+  </div>
+</section>
+
+<section class="sec tight">
+  <div class="wrap">
+    <h2>Setup in three steps</h2>
+    <ol class="steps mini">
+      <li><h3>Download and run</h3><p>The wizard finds CS2 and puts a small settings file into its folder.</p></li>
+      <li><h3>Restart CS2</h3><p>The game reads the file only at launch. “Fullscreen windowed” mode is required.</p></li>
+      <li><h3>Join a map</h3><p>The CS2 indicator in the menu turns green. The menu opens with the right Shift.</p></li>
+    </ol>
+    <p class="after"><a href="/en/setup">Detailed guide and troubleshooting</a></p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap split">
+    <div class="split-h"><h2>Transparent and safe</h2><p>The program shows only your own data from the game.</p></div>
+    <div>
+      <ul class="plain">
+        <li>Data arrives through the official Game State Integration to your computer, at the address 127.0.0.1.</li>
+        <li>Game memory is not read, nothing is injected into the game.</li>
+        <li>There are no opponents’ positions or data, no highlighting and no aiming help either.</li>
+      </ul>
+      <p class="after"><a href="/en/safety">What is stored, which files are changed and where the program connects over the network</a> · <a href="/en/download#verify">How to verify the file by its checksum</a></p>
+    </div>
+  </div>
+</section>
+<section class="sec final"><div class="wrap"><div class="final-card"><h2>Try it in your next match</h2><p>Windows 10 and 11. One portable file, no installation needed.</p><div class="cta"><a class="btn btn-main" href="/en/download">Go to download</a><a class="btn btn-glass" href="/en/features">All features</a></div></div></div></section>
+
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="brand" href="/en/"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17191E"/><path d="M16 7l9 9-9 9-9-9z" fill="none" stroke="#8E9BFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="2.4" fill="#8E9BFF"/></svg>FragFX</a>
+      <p class="foot-note">An independent program for Counter-Strike 2. Not affiliated with Valve. Counter-Strike 2 and CS2 are trademarks of Valve Corporation.</p>
+    </div>
+    <div class="foot-col"><b>Program</b><a href="/en/features">Features</a><a href="/en/download">Download</a><a href="/en/setup">Setup</a></div>
+    <div class="foot-col"><b>Help</b><a href="/en/faq">FAQ</a><a href="/en/safety">Safety and data</a><a href="/en/versions">Versions</a><a href="/en/support">Support</a></div>
+    <div class="foot-col"><b>Links</b><a href="https://t.me/ssllxxxas" rel="noopener">Telegram</a><a href="https://github.com/gdev49df/fragfx" rel="noopener">GitHub</a><a href="https://github.com/gdev49df/fragfx/releases" rel="noopener">All releases</a></div>
+  </div>
+  <div class="wrap foot-bot">Made by gDev</div>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

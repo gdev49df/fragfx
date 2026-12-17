@@ -1,3 +1,7 @@
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(assets/fonts/onest-cyrillic-wght-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Onest"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(assets/fonts/onest-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Tektur"; font-style: normal; font-weight: 400 900; font-display: swap; src: url(assets/fonts/tektur-cyrillic-wght-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Tektur"; font-style: normal; font-weight: 400 900; font-display: swap; src: url(assets/fonts/tektur-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
   --bg: #0B0C0F; --surf: #13151A; --surf2: #1A1D23; --line: rgba(236,236,239,.09); --line2: rgba(236,236,239,.16);
   --text: #ECECEF; --muted: #8B8F98; --acc: #8E9BFF; --acc-ink: #0E0F12; --red: #FF3B3B; --gold: #FFD24A;
@@ -559,3 +563,46 @@ details + .fq-h { border-top: 0; padding-top: 36px; }
   .bento .card .shot { position: relative; width: auto; left: auto !important; right: auto !important; bottom: auto !important; margin: 24px -8px -40px; }
   .mini-hud, .mini-st { margin: 24px 0; }
 }
+
+/* доверие: проверка файла */
+.vf { margin-top: 28px; padding: 24px; border: 1px solid var(--line2); border-radius: 18px; background: var(--surf); }
+.vf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 20px; }
+.vf-grid dt { font-size: .8125rem; color: var(--muted); margin: 0 0 4px; }
+.vf-grid dd { margin: 0; font-family: var(--hud); font-size: 1.25rem; color: var(--text); }
+.vf-hash, .vf-cmd { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.vf-l { min-width: 150px; font-size: .8125rem; color: var(--muted); }
+.vf code { flex: 1; min-width: 0; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .8125rem; color: var(--text); word-break: break-all; }
+.vf .fine { margin: 14px 0 0; }
+.vf .cta { margin-top: 18px; }
+@media (max-width: 640px) { .vf { padding: 18px; } .vf-grid { grid-template-columns: 1fr; gap: 12px; } .vf-l { min-width: 0; width: 100%; } }
+
+/* главная: полоса последней версии и короткие шаги */
+.vnow { display: flex; align-items: center; gap: 24px; padding: 20px 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--surf); text-decoration: none; transition: border-color .2s var(--ease), background-color .2s var(--ease); }
+.vnow:hover { border-color: var(--line2); background: var(--surf2); }
+.vnow-v { font-family: var(--hud); font-size: 1.75rem; font-weight: 600; color: var(--acc); }
+.vnow-t { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; color: var(--muted); font-size: .9375rem; }
+.vnow-t b { color: var(--text); font-weight: 600; }
+.vnow-go { color: var(--text); font-size: .9375rem; white-space: nowrap; }
+.vnow-go::after { content: "  →"; color: var(--acc); }
+@media (max-width: 640px) { .vnow { flex-wrap: wrap; gap: 8px 16px; padding: 18px; } .vnow-go { width: 100%; } }
+.steps.mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+.steps.mini li, .steps.mini li + li { padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surf); }
+.steps.mini h3 { font-size: 1.0625rem; margin: 0 0 6px; }
+.steps.mini p { margin: 0; font-size: .9375rem; }
+@media (max-width: 800px) { .steps.mini { grid-template-columns: 1fr; } }
+
+/* версии: лента в духе киллфида */
+.kf { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.kf-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 20px; align-items: start; padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surf); }
+.kf-new { border-color: rgba(142,155,255,.4); box-shadow: inset 3px 0 0 var(--acc); }
+.kf-v { font-family: var(--hud); font-size: 1.625rem; font-weight: 600; color: var(--muted); line-height: 1.1; }
+.kf-new .kf-v { color: var(--acc); }
+.kf-row h3 { margin: 0 0 6px; font-size: 1.125rem; }
+.kf-row p { margin: 0; color: var(--muted); font-size: .9375rem; max-width: 62ch; }
+.kf-meta { display: block; margin-top: 10px; font-size: .8125rem; color: var(--muted); }
+.kf-meta:empty { display: none; }
+.kf-meta a { color: var(--text); }
+@media (max-width: 640px) { .kf-row { grid-template-columns: 1fr; gap: 6px; padding: 18px; } }
+
+.top .lang { margin-left: 4px; padding: 6px 10px; border: 1px solid var(--line2); border-radius: 8px; font-size: .8125rem; font-family: var(--hud); letter-spacing: .04em; color: var(--muted); text-decoration: none; transition: color .2s var(--ease), border-color .2s var(--ease); }
+.top .lang:hover { color: var(--text); border-color: var(--muted); }

@@ -1,4 +1,7 @@
 // Демо HUD: макет в браузере. Разработано gDev.
+const EN = document.documentElement.lang === 'en';
+const LG = EN ? { loc: 'en-US', mb: ' MB', dot: '.', dl: /^Download( from GitHub| for Windows)?$/, dlw: 'Download ', gh: ' from GitHub', win: ' for Windows', last: 'Latest release: ', last2: '. The FragFX.exe file is in the Assets section of the release page.', cmp: 'Compare the value with the command result. They must match completely.', copy: 'Copy', copied: 'Copied', nohash: 'not given in this release', fail: 'could not load, see the release page', rel: 'Release ' }
+  : { loc: 'ru-RU', mb: ' МБ', dot: ',', dl: /^Скачать( с GitHub| для Windows)?$/, dlw: 'Скачать ', gh: ' с GitHub', win: ' для Windows', last: 'Последний релиз: ', last2: '. Файл FragFX.exe находится в разделе Assets страницы релиза.', cmp: 'Сравните значение с результатом команды. Они должны совпасть полностью.', copy: 'Копировать', copied: 'Скопировано', nohash: 'не указана в этом релизе', fail: 'не удалось загрузить, смотрите страницу релиза', rel: 'Релиз ' };
 (function () {
   const $ = id => document.getElementById(id);
   if ($('demo')) demo_init();
@@ -53,10 +56,12 @@
   // подпись кнопок скачивания: номер последней версии, если релиз уже опубликован
   fetch('https://api.github.com/repos/gdev49df/fragfx/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
     .then(r => r.ok ? r.json() : null).then(j => {
-      if (!j || !j.tag_name) return;
-      document.querySelectorAll('.btn-main[data-dl]').forEach(a => { a.textContent = a.textContent.replace(/^Скачать( с GitHub| для Windows)?$/, 'Скачать ' + j.tag_name + (/GitHub/.test(a.textContent) ? ' с GitHub' : ' для Windows')); });
-      const v = document.getElementById('dlver'); if (v) v.textContent = 'Последний релиз: ' + j.tag_name + '. Файл FragFX.exe находится в разделе Assets страницы релиза.';
-    }).catch(() => {});
+      if (!j || !j.tag_name) { failVerify(); return; }
+      document.querySelectorAll('.btn-main[data-dl]').forEach(a => { a.textContent = a.textContent.replace(LG.dl, LG.dlw + j.tag_name + (/GitHub/.test(a.textContent) ? LG.gh : LG.win)); });
+      const v = document.getElementById('dlver'); if (v) v.textContent = LG.last + j.tag_name + LG.last2;
+      const vt = document.getElementById('vnowTag'); if (vt) vt.textContent = j.tag_name;
+      if (document.getElementById('vf')) fillVerify(j);
+    }).catch(() => { failVerify(); });
 })();
 
 // подсветка карточек за курсором
@@ -108,4 +113,38 @@ document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove'
   let on = null;
   const upd = () => { const v = (window.scrollY || document.documentElement.scrollTop) > 12; if (v !== on) { on = v; h.classList.toggle('scrolled', v); } };
   addEventListener('scroll', upd, { passive: true }); upd();
+})();
+
+// проверка файла: данные из последнего релиза GitHub
+function failVerify() { const h = document.getElementById('vfHash'); if (h) h.textContent = LG.fail; }
+function fillVerify(j) {
+  const $ = id => document.getElementById(id);
+  const a = (j.assets || []).find(x => /\.exe$/i.test(x.name)) || (j.assets || [])[0];
+  $('vfVer').textContent = j.tag_name || '—';
+  if (j.published_at) $('vfDate').textContent = new Date(j.published_at).toLocaleDateString(LG.loc, { day: 'numeric', month: 'long', year: 'numeric' });
+  if (a && a.size) $('vfSize').textContent = (a.size / 1048576).toFixed(1).replace('.', LG.dot) + LG.mb;
+  const h = a && a.digest && /^sha256:/i.test(a.digest) ? a.digest.slice(7).toUpperCase() : '';
+  if (h) {
+    $('vfHash').textContent = h; $('vfNote').textContent = LG.cmp;
+    $('vfVt').href = 'https://www.virustotal.com/gui/file/' + h.toLowerCase();
+    const b = $('vfCopy'); b.hidden = false;
+    b.onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(h) : Promise.reject()).then(() => { b.textContent = LG.copied; setTimeout(() => b.textContent = LG.copy, 1600); }).catch(() => {}); };
+  } else $('vfHash').textContent = LG.nohash;
+}
+
+// страница «Версии»: даты и ссылки из релизов GitHub
+(function () {
+  const kf = document.getElementById('kf'); if (!kf) return;
+  fetch('https://api.github.com/repos/gdev49df/fragfx/releases?per_page=40', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(r => r.ok ? r.json() : null).then(list => {
+      if (!list) return;
+      kf.querySelectorAll('.kf-row').forEach(row => {
+        const v = row.dataset.v, rel = list.find(r => r.tag_name && r.tag_name.replace(/^v/, '').indexOf(v) === 0);
+        if (!rel) return;
+        const m = row.querySelector('.kf-meta');
+        const d = rel.published_at ? new Date(rel.published_at).toLocaleDateString(LG.loc, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+        const a = document.createElement('a'); a.href = rel.html_url; a.rel = 'noopener'; a.textContent = LG.rel + rel.tag_name;
+        m.textContent = d ? d + ' · ' : ''; m.append(a);
+      });
+    }).catch(() => {});
 })();
