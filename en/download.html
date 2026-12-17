@@ -39,7 +39,7 @@
 <section class="sec tight">
   <div class="wrap split">
     <div class="split-h">
-      <div class="dl-card">
+      <div class="dl-card"><img class="dl-scene" src="/assets/fv-hud.webp" alt="" width="640" height="480" loading="lazy">
         <h2>FragFX for Windows</h2>
         <p class="after top0">Portable FragFX.exe file</p>
         <div class="cta"><a class="btn btn-main" href="https://github.com/gdev49df/fragfx/releases/latest" data-dl>Download from GitHub</a></div>
@@ -49,21 +49,15 @@
     </div>
     <div>
       <h3 class="h-sub">Requirements</h3>
-      <ul class="plain">
+      <ul class="plain chk">
         <li>Windows 10 or 11, 64-bit.</li>
         <li>Counter-Strike 2 installed through Steam.</li>
         <li>Clips need OBS 28 or newer, the status needs Discord. Both are optional.</li>
       </ul>
       <h3 class="h-sub">After downloading</h3>
-      <ol class="num">
-        <li>Put FragFX.exe in a permanent folder, for example Documents, and run it.</li>
-        <li>Go through the first-run wizard, it connects CS2.</li>
-        <li>Restart CS2 and join a map. Details on the <a href="/en/setup">“Setup”</a>.</li>
-      </ol>
-      <h3 class="h-sub">Windows warning</h3>
-      <p class="body">The file has no publisher’s digital signature, so SmartScreen may show the “Windows protected your PC” window. Click “More info”, then “Run anyway”. Download the program only from this site or from the repository’s releases page on GitHub.</p>
-      <h3 class="h-sub">Updating</h3>
-      <p class="body">The program has an update check: Settings, the “Support and about” card. Settings are kept when you update. You can also update manually by replacing the file with the new version.</p>
+      <ol class="tl tl-s"><li><div class="tl-c"><p>Put FragFX.exe in a permanent folder, for example Documents, and run it.</p></div></li><li><div class="tl-c"><p>Go through the first-run wizard, it connects CS2.</p></div></li><li><div class="tl-c"><p>Restart CS2 and join a map. Details on the <a href="/en/setup">“Setup”</a>.</p></div></li></ol>
+      <div class="info warn"><h3>Windows warning</h3><p>The file has no publisher’s digital signature, so SmartScreen may show the “Windows protected your PC” window. Click “More info”, then “Run anyway”. Download the program only from this site or from the repository’s releases page on GitHub.</p></div>
+      <div class="info upd"><h3>Updating</h3><p>The program has an update check: Settings, the “Support and about” card. Settings are kept when you update. You can also update manually by replacing the file with the new version.</p></div>
     </div>
   </div>
 </section>
@@ -71,6 +65,10 @@
   <div class="wrap">
     <h2>Verify the file before running it</h2>
     <p class="after top0">The program is not signed with a publisher’s digital signature, so you can verify it by its checksum. It is taken from the release on GitHub, and if the file matches, it has not been changed since publication.</p>
+    <div class="vt">
+      <div class="vt-n"><b>1</b><span>of 52</span></div>
+      <div class="vt-t"><h3>VirusTotal result for version 2.32.0</h3><p>One antivirus out of 52 (Trapmine) flagged the file on a heuristic score; the others found no threats. Isolated detections like this are common for unsigned Electron programs. Check for yourself: the report opens from the link.</p><a class="btn btn-sm btn-glass" href="https://www.virustotal.com/gui/file/e2e92306c79dd93bbbe45b3231eeecc60b73b06678f4d4fd07be45ecb757162a" rel="noopener" target="_blank">Open the VirusTotal report</a></div>
+    </div>
     <div class="vf" id="vf">
       <dl class="vf-grid">
         <div><dt>Version</dt><dd id="vfVer">—</dd></div>
