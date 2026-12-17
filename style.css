@@ -475,7 +475,6 @@ main > .phead { padding-top: 112px; }
 /* превью эффектов на кадре из игры */
 .fx-scr { background: #101114; }
 .fx-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; z-index: 0; filter: brightness(.88); }
-.fx-img.fx-alt { object-position: 50% 8%; transform: scale(1.5); transform-origin: 50% 20%; }
 .fx-scr::before, .fx-scr::after { z-index: 1; }
 
 /* финальный призыв */
