@@ -991,7 +991,7 @@ function render() {
   if (stats) {
     // две независимые колонки: узкие карточки лежат рядом друг с другом, не разъезжаясь по строкам
     const L = el('div', 'col'), R = el('div', 'col');
-    defs.forEach(d => { if (d.id === 'history') fullCard = card(d); else (['goals', 'timer'].includes(d.id) ? L : R).append(card(d)); });
+    defs.forEach(d => (['goals', 'timer'].includes(d.id) ? L : R).append(card(d)));
     wrap.append(L, R);
   }
   else {
@@ -1002,7 +1002,6 @@ function render() {
     columns.forEach(c => wrap.append(c));
   }
   view.append(wrap);
-  if (fullCard) { fullCard.style.cssText += ';margin:12px 0 0 auto;width:calc(50% - 6px);min-width:340px;box-sizing:border-box'; view.append(fullCard); }
   if (anim) { view.classList.add('enter'); view.querySelectorAll('.card').forEach((c, i) => c.style.setProperty('--i', Math.min(i, 8))); }
   view.scrollTop = mode === 'cat' ? 0 : scroll;
 }

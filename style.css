@@ -518,3 +518,44 @@ details + .fq-h { border-top: 0; padding-top: 36px; }
 .steps.big li::before { font-family: var(--hud); }
 
 .dl-card { background: radial-gradient(80% 90% at 100% 0, rgba(142,155,255,.14), transparent 60%), var(--surf); }
+
+/* Главное в программе: скриншоты вылезают за край, в малых карточках мини-панели */
+.bento { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+.bento .card { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 460px; padding: 32px 32px 0; }
+.bento .c-fx, .bento .c-sty { grid-column: span 4; }
+.bento .c-hud, .bento .c-st { grid-column: span 2; }
+.bento .c-t { position: relative; z-index: 2; max-width: 34ch; align-self: flex-start; }
+.bento .c-hud .c-t, .bento .c-st .c-t { max-width: none; }
+.bento .card h3 { font-size: 1.25rem; margin: 0 0 10px; }
+.bento .card p { font-size: .9375rem; line-height: 1.55; color: var(--muted); margin: 0; }
+.bento .card .shot { position: absolute; z-index: 1; width: 74%; margin: 0; border-radius: 14px; border: 1px solid var(--line2); box-shadow: 0 30px 70px -20px rgba(0,0,0,.85); }
+.bento .c-fx .shot { right: -9%; bottom: -17%; }
+.bento .c-sty .shot { left: -9%; bottom: -17%; }
+.bento .card { align-items: stretch; }
+.bento .c-sty .c-t { align-self: flex-end; width: 34ch; max-width: 100%; }
+.bento .card .shot::after { display: none; }
+.bento .card .shot img { display: block; width: 100%; height: auto; }
+
+.mini-hud, .mini-st { margin: auto -8px 24px; padding: 18px; border: 1px solid var(--line2); border-radius: 14px; background: var(--surf2); font-family: var(--hud); }
+.mh-row { display: flex; align-items: center; gap: 14px; font-size: 1.125rem; color: var(--text); }
+.mh-row i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: #5BD98C; }
+.mh-row .mh-ar i { background: var(--acc); }
+.mh-sc { margin-left: auto; display: inline-flex; align-items: baseline; gap: 6px; }
+.mh-sc b { font-weight: 600; } .mh-sc em { color: var(--muted); font-style: normal; }
+.mh-money { margin-top: 14px; font-size: 2rem; line-height: 1; color: var(--gold, #E8C26A); letter-spacing: .01em; }
+.mh-tip { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-family: var(--body); font-size: .8125rem; color: var(--muted); }
+.ms-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ms-tiles div { padding: 10px 10px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surf); }
+.ms-tiles b { display: block; font-size: 1.25rem; font-weight: 600; color: var(--text); }
+.ms-tiles span { font-family: var(--body); font-size: .6875rem; color: var(--muted); }
+.ms-bars { margin-top: 14px; height: 56px; display: flex; align-items: flex-end; gap: 6px; }
+.ms-bars i { flex: 1; border-radius: 3px 3px 0 0; background: rgba(var(--ink-rgb, 255,255,255), .14); }
+.ms-bars i.hot { background: var(--acc); }
+
+@media (max-width: 900px) {
+  .bento { grid-template-columns: 1fr; }
+  .bento .c-fx, .bento .c-sty, .bento .c-hud, .bento .c-st { grid-column: 1; }
+  .bento .card { min-height: 0; padding: 24px 24px 0; }
+  .bento .card .shot { position: relative; width: auto; left: auto !important; right: auto !important; bottom: auto !important; margin: 24px -8px -40px; }
+  .mini-hud, .mini-st { margin: 24px 0; }
+}
