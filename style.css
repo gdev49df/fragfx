@@ -878,3 +878,15 @@ summary:hover::after, details[open] summary::after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .hs, .hs-score, .hs-hp, .hs-money { animation: none; } .hs-edges, .hs-ring, .hs-mark { display: none; } }
 @media (max-width: 560px) { .hs-money span { display: none; } .hs-score { transform: scale(.9); } }
 .hero-in { width: min(1120px, calc(100% - 40px)); }
+/* hero: HP / armor panel */
+.hs-hp { gap: 0; padding: 8px 6px; font-size: 1rem; }
+.hs-hp span { display: grid; grid-template-columns: 16px auto; grid-template-rows: auto 3px; column-gap: 8px; row-gap: 5px; align-items: center; padding: 0 12px; min-width: 76px; }
+.hs-hp span + span { border-left: 1px solid rgba(236,236,239,.14); }
+.hs-hp svg { grid-row: 1; }
+.hs-hp b { grid-row: 1; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+.hs-hp u { grid-column: 1 / -1; grid-row: 2; display: block; height: 3px; border-radius: 2px; background: rgba(236,236,239,.14); overflow: hidden; text-decoration: none; }
+.hs-hp u s { display: block; height: 100%; width: 100%; border-radius: 2px; background: currentColor; transform-origin: left; animation: hsBar .8s var(--ease) 1s both; }
+.hs-hp .g { color: #5FD39A; } .hs-hp .b { color: #7FB2FF; }
+.hs-hp b { color: var(--text); }
+@keyframes hsBar { from { transform: scaleX(0); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hs-hp u s { animation: none; } }
