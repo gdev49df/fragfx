@@ -492,18 +492,19 @@ const MODULES = [
 // ---------------- Особые блоки ----------------
 const statsHooks = new Set();
 const THEME_PRESETS = [
-  { id: 'default', name: 'Синяя ночь', bg: '#0A1626', card: '#101F34', field: '#0B1829', text: '#E8EEF8', muted: '#8393AD', acc: '#7B83FF' },
   { id: 'graphite', name: 'Графит', bg: '#0E0F12', card: '#17191E', field: '#101216', text: '#ECECEF', muted: '#8B8F98', acc: '#8E9BFF' },
-  { id: 'ocean', name: 'Океан', bg: '#06161C', card: '#0C2530', field: '#081C25', text: '#E4F3F7', muted: '#7FA3AF', acc: '#2BD4D4' },
-  { id: 'forest', name: 'Лес', bg: '#0B1511', card: '#12211A', field: '#0D1913', text: '#E6F0EA', muted: '#84998C', acc: '#3BDC95' },
-  { id: 'sunset', name: 'Закат', bg: '#1A0F16', card: '#26151F', field: '#180D13', text: '#F5E9EE', muted: '#A58896', acc: '#FF7A59' },
-  { id: 'violet', name: 'Фиолет', bg: '#120F24', card: '#1B1735', field: '#0F0C1F', text: '#EEEAFB', muted: '#8F89B5', acc: '#A78BFA' },
-  { id: 'rose', name: 'Сакура', bg: '#1C1018', card: '#2A1826', field: '#190D15', text: '#F8EAF1', muted: '#A98A9C', acc: '#FF6FA8' },
   { id: 'light', name: 'Светлая', bg: '#EEF1F6', card: '#FFFFFF', field: '#F1F4F9', text: '#1A2233', muted: '#6B778C', acc: '#4C5BFF' }
 ];
 const CUSTOM = {
   themes(pad) {
     const T = S.theme;
+    const pr = el('div', 'btns'); pr.style.margin = '0';
+    for (const p of THEME_PRESETS) {
+      const b = el('button', 'btn' + (T.preset === p.id ? ' acc' : ' ghost'), p.name);
+      b.onclick = () => { Object.assign(T, { bg: p.bg, card: p.card, field: p.field, text: p.text, muted: p.muted, preset: p.id }); S.accent = p.acc; applyTheme(); save(); render(); };
+      pr.append(b);
+    }
+    pad.append(row('Тема', 'Готовая цветовая схема. Ниже цвета можно менять по одному', pr));
     pad.append(row('Свои цвета', null));
     const set = (key, v) => { if (key === 'acc') S.accent = v; else T[key] = v; T.preset = 'custom'; applyTheme(); save(); };
     for (const [key, label, desc] of [['bg', 'Фон', 'Цвет окна'], ['card', 'Карточки', 'Цвет панелей модулей'], ['field', 'Поля', 'Фон списков и полей ввода'], ['text', 'Текст', 'Основной цвет текста'], ['muted', 'Второстепенный текст', 'Описания и подписи'], ['acc', 'Акцент', 'Переключатели, ползунки, выделение. Тот же цвет используется в HUD']])
