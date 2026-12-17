@@ -37,38 +37,46 @@
 <main id="main">
 <section class="phead"><div class="ph-bg" aria-hidden="true"><img src="/assets/game-after.webp" alt="" width="1920" height="1080"></div><div class="wrap"><h1>Safety and data</h1><p class="lead">What the program does, what it does not do, which files it changes and where it connects over the network.</p></div></section>
 <section class="sec tight" id="how">
-  <div class="wrap split">
-    <div class="split-h"><h2>How it works</h2><p>Game State Integration is provided by Valve itself for overlays and broadcasts.</p></div>
-    <div>
-      <p class="body">A small settings file in the game folder asks CS2 to send information about the current match to your computer. FragFX receives it at 127.0.0.1 and draws panels in a transparent window over the game. From this information the program uses health, armor, money, weapons, score, round phase and your match stats.</p>
-      <div class="two inner">
-        <div><h3>Does</h3><ul class="plain"><li>Receives GSI data on your computer.</li><li>Draws panels and plays sounds on events.</li><li>Keeps settings and stats with you.</li><li>Writes only the files listed below.</li></ul></div>
-        <div><h3>Does not</h3><ul class="plain"><li>Does not read game memory or inject anything into it.</li><li>Does not show opponents’ positions or data.</li><li>Does not highlight targets or help you aim.</li><li>Does not modify the game’s executable files or resources.</li></ul></div>
-      </div>
+  <div class="wrap">
+    <h2>The data path</h2>
+    <p class="sub">Game State Integration is provided by Valve itself for overlays and broadcasts. A small settings file in the game folder asks CS2 to send information about the current match, and FragFX draws panels from it.</p>
+    <div class="flow" role="group" aria-label="The data path">
+      <div class="fnode"><span class="fl">Game</span><h3>CS2</h3><p>Sends match information itself through Game State Integration.</p></div>
+      <div class="fline" aria-hidden="true"><i></i><b>127.0.0.1:31982</b><span>your computer</span></div>
+      <div class="fnode me"><span class="fl">Program</span><h3>FragFX</h3><p>Receives the data on your computer and works out the panels.</p></div>
+      <div class="fline" aria-hidden="true"><i></i><b>transparent window</b><span>over the game</span></div>
+      <div class="fnode"><span class="fl">Overlay</span><h3>Screen</h3><p>Health, armor, money, weapons, score and round phase.</p></div>
+    </div>
+    <div class="fbound"><span>All of this happens on your computer</span></div>
+    <div class="nots">
+      <h3>What is not in this diagram</h3>
+      <ul>
+        <li>Does not read memory or inject anything into the game</li>
+        <li>Does not show opponents’ positions or data</li>
+        <li>Does not highlight targets or help you aim</li>
+        <li>Does not modify game files or resources</li>
+      </ul>
     </div>
   </div>
 </section>
 <section class="sec alt" id="files">
-  <div class="wrap split">
-    <div class="split-h"><h2>Which files it changes</h2></div>
-    <ul class="index">
-      <li><h3>gamestate_integration_fragfx.cfg</h3><p>One file in a folder <code>game\csgo\cfg</code>. Created when you connect and removed with the “Remove” button in the Connect CS2 card.</p></li>
-      <li><h3>autoexec.cfg</h3><p>Only if you clicked “Write to autoexec.cfg”. The program adds a separate marked block and keeps the original file next to it as a backup. The block is removed with the “Remove block” button.</p></li>
-      <li><h3>server.cfg</h3><p>Only while the local server is running: the program writes a marked block with bot settings and removes it when the server stops.</p></li>
-      <li><h3>Program data</h3><p>Settings, match history and downloaded wallpapers are stored in the FragFX folder inside <code>%APPDATA%</code>. They are not sent anywhere.</p></li>
-    </ul>
+  <div class="wrap">
+    <h2>Which files it changes</h2>
+    <p class="sub">Writes only the files listed below.</p>
+    <div class="tw led"><table><thead><tr><th>File</th><th>When it appears</th><th>How to remove</th></tr></thead><tbody><tr><th scope="row"><code>gamestate_integration_fragfx.cfg</code><small>in the folder <code>game\csgo\cfg</code></small></th><td>When CS2 is connected</td><td>The “Remove” button in the Connect CS2 card</td></tr><tr><th scope="row"><code>autoexec.cfg</code></th><td>Only with the “Write to autoexec.cfg” button. The original file is kept next to it as a backup</td><td>The “Remove block” button</td></tr><tr><th scope="row"><code>server.cfg</code></th><td>Only while the local server is running: a marked block with bot settings</td><td>Removed automatically when the server stops</td></tr><tr><th scope="row">Program data<small>in the folder <code>%APPDATA%\FragFX</code></small></th><td>Always: settings, match history and downloaded wallpapers. They are not sent anywhere</td><td>Delete the FragFX folder</td></tr></tbody></table></div>
   </div>
 </section>
 <section class="sec" id="network">
-  <div class="wrap split">
-    <div class="split-h"><h2>Network connections</h2><p>Everything the program may connect to is listed here. The rest works without the internet.</p></div>
-    <ul class="index"><li><h3>Game State Integration</h3><p>The game sends data to 127.0.0.1:31982, that is, to your own computer. This data does not leave it.</p></li><li><h3>GitHub</h3><p>The update check requests the public list of releases of the gdev49df/fragfx repository. No personal data is sent.</p></li><li><h3>Settings code</h3><p>Only when exporting and importing a FRAG-… code: the set of settings (without passwords, keys and file paths) is sent to a service on Cloudflare and stored for 90 days. If the service is unavailable, the program makes a long code locally, without the internet.</p></li><li><h3>Groq</h3><p>Only if you turned on the AI buy tip yourself and entered your own key. The request goes out once per round and contains your money, armor and weapons. There is no data about opponents in it.</p></li><li><h3>YouTube wallpapers</h3><p>If you pasted a YouTube video link, the program downloads the yt-dlp downloader from GitHub and the video itself to your computer. Use only videos you are allowed to download.</p></li><li><h3>Discord and OBS</h3><p>They work only with your installed Discord and OBS on the same computer. The OBS password does not go into the settings code.</p></li></ul>
+  <div class="wrap">
+    <h2>Network connections</h2>
+    <p class="sub">Everything the program may connect to is listed here. The rest works without the internet.</p>
+    <div class="tw led"><table><thead><tr><th>Where</th><th>When</th><th>What is sent</th></tr></thead><tbody><tr><th scope="row">Game State Integration</th><td>During a match</td><td>The game sends data to 127.0.0.1:31982, that is, to your own computer. This data does not leave it.</td></tr><tr><th scope="row">GitHub</th><td>When checking for updates</td><td>A request for the public list of gdev49df/fragfx releases. No personal data is sent.</td></tr><tr><th scope="row">Settings code</th><td>Only when exporting and importing a FRAG-… code</td><td>A set of settings without passwords, keys or file paths, stored for 90 days on a Cloudflare service. If the service is unavailable, the program makes a long code locally, without the internet.</td></tr><tr><th scope="row">Groq</th><td>Only if you turned on the AI buy tip and entered your own key</td><td>One request per round: your money, armor and weapons. There is no data about opponents in it.</td></tr><tr><th scope="row">YouTube wallpapers</th><td>Only if you pasted a YouTube video link</td><td>The program downloads the yt-dlp downloader from GitHub and the video itself to your computer. Use only videos you are allowed to download.</td></tr><tr><th scope="row">Discord and OBS</th><td>If you use them</td><td>They work only with your own Discord and OBS on the same computer. The OBS password does not go into the settings code.</td></tr></tbody></table></div>
   </div>
 </section>
-<section class="sec alt" id="rules">
-  <div class="wrap split">
-    <div class="split-h"><h2>Tournaments and platforms</h2></div>
-    <div>
+<section class="sec tight" id="rules">
+  <div class="wrap">
+    <div class="callout">
+      <h2>Tournaments and platforms</h2>
       <p class="body">Rules of different platforms and tournaments differ, and FragFX does not determine them. Third-party bomb timers and some overlays are banned on several platforms (for example FACEIT and ESEA) and in tournaments. Turn off the Bomb Timer module before such matches, and when in doubt check the rules of the platform or organizer.</p>
       <p class="body">No guarantees can be given on behalf of Valve or other platforms. That is why the program contains nothing beyond the official Game State Integration, and its independence from Valve is stated in the wizard, in the “About” section and on this site.</p>
     </div>

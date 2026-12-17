@@ -148,3 +148,10 @@ function fillVerify(j) {
       });
     }).catch(() => {});
 })();
+
+// схема пути данных: пакет пробегает один раз при появлении
+(function () {
+  const f = document.querySelector('.flow'); if (!f) return;
+  if (!('IntersectionObserver' in window)) { f.classList.add('go'); return; }
+  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { f.classList.add('go'); ob.disconnect(); } }, { threshold: 0.4 }).observe(f);
+})();
