@@ -107,7 +107,7 @@ p { margin: 0; }
 .sec { padding: 96px 0; }
 .sec.alt { background: var(--surf); border-block: 1px solid var(--line); }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
-.split-h { position: sticky; top: 96px; }
+.split-h { position: static; }
 .split-h p { margin-top: 16px; color: var(--muted); max-width: 38ch; }
 .index { list-style: none; margin: 0; padding: 0; }
 .index li { padding: 22px 0; border-top: 1px solid var(--line); }
