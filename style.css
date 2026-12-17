@@ -918,3 +918,4 @@ summary:hover::after, details[open] summary::after { opacity: 1; }
 /* final CTA: text only */
 .final-card { grid-template-columns: 1fr; }
 .fxv-in { max-width: none; margin: 0 0 28px; }
+.fxlive .sub + .fxv { margin-top: clamp(32px, 5vw, 56px); }
