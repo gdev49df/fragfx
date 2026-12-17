@@ -915,3 +915,5 @@ summary:hover::after, details[open] summary::after { opacity: 1; }
 .fc-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .final-card .cta { margin-top: 28px; }
 @media (max-width: 860px) { .final-card { grid-template-columns: 1fr; } .fc-shot { order: 2; } }
+/* final CTA: text only */
+.final-card { grid-template-columns: 1fr; }
