@@ -1128,3 +1128,10 @@ window.fx.on('menu-shown', () => { const sh = document.querySelector('.shell'); 
   buildCats(); applyTheme(); updateHint(); render();
   if (!S.wizardDone && window.showWizard) window.showWizard();
 })();
+
+window.addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data || !e.data.fxPreset) return;
+  const p = THEME_PRESETS.find(x => x.id === e.data.fxPreset); if (!p || !S) return;
+  Object.assign(S.theme, { bg: p.bg, card: p.card, field: p.field, text: p.text, muted: p.muted, preset: p.id });
+  S.accent = p.acc; applyTheme(); try { render(); } catch (_) {}
+});

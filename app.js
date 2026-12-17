@@ -172,3 +172,15 @@ function fillVerify(j) {
     none.hidden = any;
   });
 })();
+
+// переключатель тем над демо меню
+(function () {
+  const box = document.getElementById('tsw'); if (!box) return;
+  const fr = document.querySelector('#dm iframe');
+  const send = id => { try { fr.contentWindow.postMessage({ fxPreset: id }, location.origin); } catch (_) {} };
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.tsw-b'); if (!b) return;
+    box.querySelectorAll('.tsw-b').forEach(x => x.classList.toggle('on', x === b));
+    send(b.dataset.p);
+  });
+})();
