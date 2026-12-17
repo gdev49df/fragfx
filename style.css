@@ -704,3 +704,10 @@ details + .fq-h { border-top: 0; padding-top: 36px; }
 .fqg details p { padding: 0 40px 20px 0; max-width: 62ch; }
 .fq-none { padding: 40px 0; color: var(--muted); text-align: center; }
 @media (max-width: 900px) { .fqg { grid-template-columns: 1fr; gap: 16px; padding: 32px 0 32px; } .fq-s { width: 100%; } }
+
+/* accordion marker: plus that turns into minus */
+summary::after, details[open] summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border: 0; transform: none; opacity: .7;
+  background: linear-gradient(var(--text), var(--text)) center / 100% 2px no-repeat, linear-gradient(var(--text), var(--text)) center / 2px 100% no-repeat; border-radius: 1px; transition: background-size .25s var(--ease), opacity .2s var(--ease); }
+details[open] summary::after { background-size: 100% 2px, 2px 0; }
+summary:hover::after, details[open] summary::after { opacity: 1; }
+.fqg summary::after { right: 2px; }
