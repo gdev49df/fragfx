@@ -772,3 +772,15 @@ summary:hover::after, details[open] summary::after { opacity: 1; }
 .flow .fnode:nth-child(5) { background: linear-gradient(90deg, rgba(14,15,18,.9) 35%, rgba(14,15,18,.35)), url(assets/fv-hud.webp) right center / cover; }
 .flow .fnode.me { box-shadow: 0 0 0 1px rgba(142,155,255,.35), 0 0 60px -10px rgba(142,155,255,.55); }
 .nots li::before { color: #FF7A7A; }
+
+/* no hard seams: glows fade out before the section edges */
+.sec:not(.final):not(.tight):not(.hero)::before { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent); }
+.phead::after { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 55%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 55%, transparent); }
+.fgrp, .fqg { background: linear-gradient(90deg, var(--g), transparent 45%) top left / 100% 1px no-repeat; }
+.fgrp::before, .fqg::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 60%; z-index: -1; pointer-events: none; background: radial-gradient(40% 100% at 0 0, rgba(var(--gr), .09), transparent 75%); -webkit-mask-image: linear-gradient(to bottom, #000, transparent); mask-image: linear-gradient(to bottom, #000, transparent); }
+.fgrp, .fqg { position: relative; isolation: isolate; }
+
+/* steps: colour on the number and a soft corner light, no clipped glow */
+.steps.mini li { border-top: 1px solid var(--line2); box-shadow: none; background: radial-gradient(60% 70% at 0 0, rgba(var(--gr), .14), transparent 70%), var(--surf); }
+.steps.mini li:nth-child(1) { --g: #F0C060; --gr: 240,192,96; } .steps.mini li:nth-child(2) { --g: #5FD39A; --gr: 95,211,154; } .steps.mini li:nth-child(3) { --g: #7FB2FF; --gr: 127,178,255; }
+.steps.mini li::before { color: var(--g); text-shadow: 0 0 22px rgba(var(--gr), .6); }
