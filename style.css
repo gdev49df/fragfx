@@ -521,22 +521,22 @@ details + .fq-h { border-top: 0; padding-top: 36px; }
 
 /* Главное в программе: скриншоты вылезают за край, в малых карточках мини-панели */
 .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
-.bento .card { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 460px; padding: 32px 32px 0; }
+.bento .card { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 400px; padding: 28px 28px 0; }
 .bento .c-fx, .bento .c-sty { grid-column: span 4; }
 .bento .c-hud, .bento .c-st { grid-column: span 2; }
-.bento .c-t { position: relative; z-index: 2; max-width: 34ch; align-self: flex-start; }
+.bento .c-t { position: relative; z-index: 2; max-width: 46ch; align-self: flex-start; }
 .bento .c-hud .c-t, .bento .c-st .c-t { max-width: none; }
 .bento .card h3 { font-size: 1.25rem; margin: 0 0 10px; }
 .bento .card p { font-size: .9375rem; line-height: 1.55; color: var(--muted); margin: 0; }
-.bento .card .shot { position: absolute; z-index: 1; width: 74%; margin: 0; border-radius: 14px; border: 1px solid var(--line2); box-shadow: 0 30px 70px -20px rgba(0,0,0,.85); }
-.bento .c-fx .shot { right: -9%; bottom: -17%; }
-.bento .c-sty .shot { left: -9%; bottom: -17%; }
+.bento .card .shot { position: absolute; z-index: 1; width: 90%; margin: 0; border-radius: 14px; border: 1px solid var(--line2); box-shadow: 0 30px 70px -20px rgba(0,0,0,.85); }
+.bento .c-fx .shot { right: -4%; top: 148px; bottom: auto; }
+.bento .c-sty .shot { right: -4%; top: 148px; bottom: auto; }
 .bento .card { align-items: stretch; }
-.bento .c-sty .c-t { align-self: flex-end; width: 34ch; max-width: 100%; }
+
 .bento .card .shot::after { display: none; }
 .bento .card .shot img { display: block; width: 100%; height: auto; }
 
-.mini-hud, .mini-st { margin: auto -8px 24px; padding: 18px; border: 1px solid var(--line2); border-radius: 14px; background: var(--surf2); font-family: var(--hud); }
+.mini-hud, .mini-st { margin: auto -4px 20px; padding: 18px; border: 1px solid var(--line2); border-radius: 14px; background: var(--surf2); font-family: var(--hud); }
 .mh-row { display: flex; align-items: center; gap: 14px; font-size: 1.125rem; color: var(--text); }
 .mh-row i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: #5BD98C; }
 .mh-row .mh-ar i { background: var(--acc); }
