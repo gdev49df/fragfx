@@ -653,3 +653,13 @@ details + .fq-h { border-top: 0; padding-top: 36px; }
 .callout { padding: 28px 32px; border: 1px solid var(--line2); border-left: 3px solid var(--acc); border-radius: 18px; background: var(--surf); }
 .callout h2 { margin: 0 0 14px; font-size: 1.5rem; }
 .callout .body { max-width: 74ch; }
+
+/* callout: two columns, no side stripe */
+.callout { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 48px; padding: 32px; border: 1px solid var(--line2); border-radius: 18px; background: var(--surf); }
+.callout h2 { margin: 0 0 20px; font-size: 1.5rem; }
+.co-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.co-chips span { padding: 4px 12px; border: 1px solid var(--line2); border-radius: 8px; font-family: var(--hud); font-size: .8125rem; color: var(--muted); background: var(--surf2); }
+.co-body { display: grid; gap: 0; }
+.co-body .body { max-width: none; margin: 0; padding: 0 0 20px; }
+.co-body .body + .body { padding: 20px 0 0; border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .callout { grid-template-columns: 1fr; gap: 24px; padding: 24px; } }
