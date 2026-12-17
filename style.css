@@ -457,3 +457,8 @@ main > .phead { padding-top: 112px; }
   .hero-in { padding-top: 128px; }
 }
 @media (prefers-reduced-motion: reduce) { .top nav a::after { transition: none; } }
+
+/* шапка: на самом верху сливается со страницей, при прокрутке проявляется */
+.top { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: transparent; transition: background-color .3s var(--ease), border-color .3s var(--ease), backdrop-filter .3s var(--ease), -webkit-backdrop-filter .3s var(--ease); }
+.top.scrolled { background: rgba(12,13,16,.88); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border-bottom-color: rgba(236,236,239,.08); }
+@media (prefers-reduced-motion: reduce) { .top { transition: none; } }

@@ -101,3 +101,11 @@ document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove'
   });
   if ('IntersectionObserver' in window) new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); setTimeout(() => { const k = mod('killfx'); play([k.style || 'marker'], k.color || '#FF3B3B', k.opacity != null ? k.opacity : .55, k.duration || 650); }, 900); } }, { threshold: 0.5 }).observe(dm);
 })();
+
+// шапка проявляется, когда страницу прокрутили
+(function () {
+  const h = document.querySelector('.top'); if (!h) return;
+  let on = null;
+  const upd = () => { const v = (window.scrollY || document.documentElement.scrollTop) > 12; if (v !== on) { on = v; h.classList.toggle('scrolled', v); } };
+  addEventListener('scroll', upd, { passive: true }); upd();
+})();
