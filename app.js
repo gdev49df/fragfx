@@ -155,3 +155,20 @@ function fillVerify(j) {
   if (!('IntersectionObserver' in window)) { f.classList.add('go'); return; }
   new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { f.classList.add('go'); ob.disconnect(); } }, { threshold: 0.4 }).observe(f);
 })();
+
+(function () {
+  var s = document.getElementById('fqS'); if (!s) return;
+  var none = document.getElementById('fqNone');
+  s.addEventListener('input', function () {
+    var q = s.value.trim().toLowerCase(), any = false;
+    document.querySelectorAll('.fqg').forEach(function (g) {
+      var shown = 0;
+      g.querySelectorAll('details').forEach(function (d) {
+        var ok = !q || d.textContent.toLowerCase().indexOf(q) > -1;
+        d.hidden = !ok; if (ok) { shown++; d.open = !!q && shown < 4; }
+      });
+      g.hidden = !shown; if (shown) any = true;
+    });
+    none.hidden = any;
+  });
+})();
