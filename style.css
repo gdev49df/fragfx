@@ -917,3 +917,4 @@ summary:hover::after, details[open] summary::after { opacity: 1; }
 @media (max-width: 860px) { .final-card { grid-template-columns: 1fr; } .fc-shot { order: 2; } }
 /* final CTA: text only */
 .final-card { grid-template-columns: 1fr; }
+.fxv-in { max-width: none; margin: 0 0 28px; }

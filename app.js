@@ -185,17 +185,20 @@ function fillVerify(j) {
   });
 })();
 
-// видео эффектов на главной: играет, пока видно на экране; пауза по кнопке
+// видео на сайте (.fxv): играет, пока видно на экране; пауза по кнопке
 (function () {
-  var v = document.getElementById('fxv'), b = document.getElementById('fxvBtn');
-  if (!v || !b) return;
-  var box = v.parentNode, rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, user = false;
-  function st() { box.classList.toggle('paused', v.paused); }
-  v.addEventListener('play', st); v.addEventListener('pause', st);
-  b.addEventListener('click', function () { user = true; if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
-  function go() { if (!rm && !user) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else if (!v.paused) v.pause(); }); }, { threshold: 0.35 }).observe(v);
-  } else go();
-  st();
+  var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('.fxv'), function (fig) {
+    var v = fig.querySelector('video'), b = fig.querySelector('.fxv-btn'), box = fig.querySelector('.fxv-box');
+    if (!v || !b || !box) return;
+    var user = false;
+    function st() { box.classList.toggle('paused', v.paused); }
+    function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    v.addEventListener('play', st); v.addEventListener('pause', st);
+    b.addEventListener('click', function () { user = true; if (v.paused) play(); else v.pause(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { if (!rm && !user) play(); } else if (!v.paused) v.pause(); }); }, { threshold: 0.35 }).observe(v);
+    } else if (!rm) play();
+    st();
+  });
 })();
