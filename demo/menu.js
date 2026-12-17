@@ -287,6 +287,7 @@ const WEAPONS = {
 const WEAPON_CLASSES = [['sniper', 'Снайперские', 'AWP, SSG 08, SCAR-20, G3SG1'], ['rifle', 'Винтовки', 'AK-47, M4, FAMAS, Galil, AUG, SG 553'], ['smg', 'SMG', 'Пистолеты-пулемёты'],
   ['heavy', 'Тяжёлое', 'Дробовики и пулемёты'], ['pistol', 'Пистолеты', 'Все пистолеты, включая Desert Eagle'], ['knife', 'Нож', 'Любой нож'], ['grenade', 'Гранаты', 'Гранаты и Zeus']];
 
+const PROFILE_OPTS = [['none', 'Не менять'], ['min', 'Минимум'], ['full', 'Всё включено'], ['fx', 'Только эффекты']];
 const CATS = [
   { id: 'visuals', name: 'Визуалы', icon: 'sparkles' },
   { id: 'hud', name: 'HUD', icon: 'layout' },
@@ -427,7 +428,9 @@ const MODULES = [
     fields: [
       { t: 'note', html: 'Показывает, сколько вы уже играете. Время идёт, пока вы в матче; если не играть больше 10 минут, отсчёт начинается заново.' },
       { t: 'select', key: 'position', label: 'Положение', options: [['top-left', 'Слева сверху'], ['top-right', 'Справа сверху'], ['top', 'Сверху по центру'], ['bottom-left', 'Слева снизу'], ['bottom-right', 'Справа снизу']] },
-      { t: 'slider', key: 'breakEvery', label: 'Напоминать о перерыве', desc: 'Раз в указанное время появится уведомление', min: 0, max: 180, step: 15, fmt: v => v ? 'каждые ' + v + ' мин' : 'выкл' }
+      { t: 'slider', key: 'breakEvery', label: 'Напоминать о перерыве', desc: 'Раз в указанное время появится уведомление', min: 0, max: 180, step: 15, fmt: v => v ? 'каждые ' + v + ' мин' : 'выкл' },
+      { t: 'slider', key: 'lossStreak', label: 'Перерыв после поражений', desc: 'Напоминание, когда вы проиграли несколько матчей подряд', min: 0, max: 6, step: 1, fmt: v => v ? v + ' подряд' : 'выкл' },
+      { t: 'slider', key: 'dayLimit', label: 'Лимит игры за день', desc: 'Напоминание после матча, когда за сегодня набралось столько часов', min: 0, max: 8, step: 1, fmt: v => v ? v + ' ч' : 'выкл' }
     ],
     tests: [['Показать', { type: 'demo', what: 'timer' }]] },
 
@@ -475,6 +478,16 @@ const MODULES = [
       { t: 'check', key: 'telemetry', label: 'Телеметрия', desc: 'Время кадра и пинг в углу экрана' },
       { t: 'check', key: 'lowLatency', label: 'Низкая задержка', desc: 'Движок ждёт кадр позже, чтобы уменьшить задержку ввода' },
       { t: 'check', key: 'music', label: 'Отключить музыку', desc: 'Меню, начало и конец раунда, MVP и предупреждение за 10 секунд' }
+    ] },
+
+  { id: 'profiles', cat: 'config', title: 'Профили по режиму', icon: 'sliders', keys: 'профили режим соревновательный закрытый обычный бой насмерть стрим минимум', fields: [
+      { t: 'note', html: 'Когда начинается матч, программа сама включает нужный набор панелей и эффектов для его режима, а после матча возвращает ваши настройки. Если вы вручную переключите модуль во время матча, после матча он вернётся к прежнему значению.' },
+      { t: 'select', key: 'comp', label: 'Соревновательный', options: PROFILE_OPTS },
+      { t: 'select', key: 'wingman', label: 'Закрытый (2 на 2)', options: PROFILE_OPTS },
+      { t: 'select', key: 'casual', label: 'Обычный', options: PROFILE_OPTS },
+      { t: 'select', key: 'dm', label: 'Бой насмерть и гонка вооружений', options: PROFILE_OPTS },
+      { t: 'select', key: 'other', label: 'Остальные режимы и локальный сервер', options: PROFILE_OPTS },
+      { t: 'note', html: '<b>Минимум</b>: выключает эффекты, подсказки, счёт, цели и таймер. <b>Всё включено</b>: включает панели, эффекты и звуки. <b>Только эффекты</b>: эффекты убийств, метка эйса, счётчик, счёт и звуки.' }
     ] },
 
   { id: 'boost', cat: 'config', title: 'Boost CS2', icon: 'sliders', noToggle: true, keys: 'буст boost fps приоритет производительность питание xbox game bar dvr запись лаги слабый пк', custom: 'boost',
@@ -609,6 +622,17 @@ const CUSTOM = {
         barsDone = true;
         box.append(txt('div', 'rnote', 'Зелёный: победа, красный: поражение. Высота столбика: урон. Точка сверху: вы погибли'));
         box.append(bars);
+        const ecoRows = rl.filter(x => x.eq != null);
+        if (ecoRows.length >= 2) {
+          const maxE = Math.max(5000, ...ecoRows.map(x => x.eq)), eco = el('div', 'reco');
+          for (const r of rl) {
+            const d = el('button', 'rdot ' + (r.res || '') + (selR === r.n ? ' sel' : '')); d.title = r.eq != null ? 'Раунд ' + r.n + ': снаряжение $' + r.eq : 'Раунд ' + r.n;
+            if (r.eq != null) { const h = Math.max(4, Math.round(r.eq / maxE * 100)); d.style.setProperty('--h', h + '%'); d.append(el('i')); }
+            d.onclick = () => { selR = selR === r.n ? null : r.n; draw(); };
+            eco.append(d);
+          }
+          box.append(txt('div', 'rnote', 'Снаряжение по раундам: чем выше точка, тем богаче закуп'), eco);
+        }
         const r = rl.find(x => x.n === selR);
         if (r) {
           const d = el('div', 'rdetail');
@@ -616,7 +640,15 @@ const CUSTOM = {
           const g = el('div', 'tiles');
           const tt = (v, l, acc) => { const q = el('div', 'tile' + (acc ? ' acc' : '')); q.append(txt('b', '', v), txt('span', '', l)); g.append(q); };
           tt(r.k, r.k >= 5 ? 'Убийства: эйс' : 'Убийства', true); tt(r.hs, 'В голову'); tt(r.dmg || '—', 'Урон'); tt(r.dead ? 'Погиб' : 'Выжил', 'Исход');
-          d.append(g); box.append(d);
+          d.append(g);
+          if (r.eq != null || r.m0 != null || r.why) {
+            const g2 = el('div', 'tiles sm'), t2 = (v, l) => { const q = el('div', 'tile'); q.append(txt('b', '', v), txt('span', '', l)); g2.append(q); };
+            const eqv = r.eq, kind = eqv == null ? '—' : (r.n === 1 || r.n === 13) ? 'Пистолетный' : eqv < 1000 ? 'Эко' : eqv < 3000 ? 'Частичный' : 'Полный';
+            const WHY = { elimination: 'Все убиты', defuse: 'Бомба обезврежена', bomb: 'Бомба взорвана', time: 'Время вышло' };
+            t2(r.m0 != null ? '$' + r.m0 : '—', 'Деньги на закупе'); t2(eqv != null ? '$' + eqv : '—', 'Снаряжение'); t2(kind, 'Закуп'); t2(WHY[r.why] || '—', 'Как закончился');
+            d.append(g2);
+          }
+          box.append(d);
         } else box.append(txt('div', 'note', 'Нажмите на столбик раунда, чтобы посмотреть его статистику'));
       }
       const c = STATS.current;

@@ -380,3 +380,13 @@ html { font-synthesis: none; }
 
 .wiz-inst { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; } .wiz-inst-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid rgba(var(--ink-rgb), .1); border-radius: 10px; } .wiz-inst-t { flex: 1; min-width: 0; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
 .wiz-diag { margin-top: 10px; font-size: 12px; line-height: 1.7; }
+
+.reco { display: flex; align-items: stretch; gap: 3px; height: 56px; border-bottom: 1px solid var(--line); }
+.rdot { all: unset; cursor: pointer; position: relative; flex: 1 1 0; min-width: 0; max-width: 28px; border-radius: 5px; box-sizing: border-box; }
+.rdot::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: var(--h, 0%); background: rgba(var(--ink-rgb), .16); }
+.rdot i { position: absolute; left: 50%; bottom: calc(var(--h, 0%) - 4px); width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: rgba(var(--ink-rgb), .45); transition: transform .15s; }
+.rdot.win i { background: var(--ok, #3bdc75); } .rdot.loss i { background: #ff6b6b; }
+.rdot:hover i { transform: scale(1.3); }
+.rdot.sel { background: rgba(var(--acc-rgb), .18); outline: 1px solid rgba(var(--acc-rgb), .55); }
+.rdetail .tiles + .tiles { margin-top: 0; }
+.rdetail .tiles.sm .tile b { font-size: 14px; }
