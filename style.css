@@ -663,3 +663,27 @@ details + .fq-h { border-top: 0; padding-top: 36px; }
 .co-body .body { max-width: none; margin: 0; padding: 0 0 20px; }
 .co-body .body + .body { padding: 20px 0 0; border-top: 1px solid var(--line); }
 @media (max-width: 860px) { .callout { grid-template-columns: 1fr; gap: 24px; padding: 24px; } }
+
+/* features: catalogue */
+.fcat { display: block; }
+.fchips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+.fchips a { padding: 8px 16px; border: 1px solid var(--line2); border-radius: 99px; color: var(--muted); text-decoration: none; font-size: .9375rem; font-weight: 500; transition: color .2s var(--ease), border-color .2s var(--ease); }
+.fchips a:hover { color: var(--text); border-color: var(--acc); }
+.fgrp { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; padding: 40px 0 56px; border-top: 1px solid var(--line); scroll-margin-top: 92px; }
+.fg-l h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); margin: 0 0 28px; }
+.fg-l .mini-hud, .fg-l .mini-st { margin: 0; }
+.fl { margin: 0; }
+.fr { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 24px; padding: 20px 0; border-top: 1px solid var(--line); }
+.fr:first-child { border-top: 0; padding-top: 0; }
+.fr dt { font-family: var(--hud); font-size: 1rem; color: var(--text); letter-spacing: .01em; }
+.fr dd { margin: 0; color: #B7BAC2; font-size: .9375rem; line-height: 1.65; }
+.fr dd a { color: var(--acc); text-underline-offset: 3px; }
+.fg-r .shot.inline { margin: 32px 0 0; }
+.mini-fx { position: relative; aspect-ratio: 4/3; border: 1px solid var(--line2); border-radius: 14px; overflow: hidden; background: radial-gradient(ellipse at center, transparent 40%, rgba(255,70,70,.18) 100%), var(--surf2); }
+.mini-fx i { position: absolute; left: 50%; top: 50%; border: 2px solid var(--gold); border-radius: 50%; transform: translate(-50%, -50%); }
+.mini-fx .r1 { width: 28%; aspect-ratio: 1; opacity: .9; }
+.mini-fx .r2 { width: 48%; aspect-ratio: 1; opacity: .45; }
+.mini-fx .r3 { width: 68%; aspect-ratio: 1; opacity: .2; }
+.mini-fx .ch { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; transform: translate(-50%, -50%); background: linear-gradient(var(--text), var(--text)) center/2px 100% no-repeat, linear-gradient(var(--text), var(--text)) center/100% 2px no-repeat; }
+@media (max-width: 900px) { .fgrp { grid-template-columns: 1fr; gap: 24px; padding: 32px 0 40px; } .fg-l .mini-fx { max-width: 320px; } }
+@media (max-width: 560px) { .fr { grid-template-columns: 1fr; gap: 6px; } }
