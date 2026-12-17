@@ -890,3 +890,5 @@ summary:hover::after, details[open] summary::after { opacity: 1; }
 .hs-hp b { color: var(--text); }
 @keyframes hsBar { from { transform: scaleX(0); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .hs-hp u s { animation: none; } }
+/* glow of feature/FAQ groups: fade out at the left edge too (no hard vertical seam) */
+.fgrp::before, .fqg::before { -webkit-mask-image: linear-gradient(to bottom, #000, transparent), linear-gradient(to right, transparent, #000 28%); mask-image: linear-gradient(to bottom, #000, transparent), linear-gradient(to right, transparent, #000 28%); -webkit-mask-composite: source-in; mask-composite: intersect; }
