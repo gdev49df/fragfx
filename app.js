@@ -184,3 +184,18 @@ function fillVerify(j) {
     send(b.dataset.p);
   });
 })();
+
+// видео эффектов на главной: играет, пока видно на экране; пауза по кнопке
+(function () {
+  var v = document.getElementById('fxv'), b = document.getElementById('fxvBtn');
+  if (!v || !b) return;
+  var box = v.parentNode, rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, user = false;
+  function st() { box.classList.toggle('paused', v.paused); }
+  v.addEventListener('play', st); v.addEventListener('pause', st);
+  b.addEventListener('click', function () { user = true; if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+  function go() { if (!rm && !user) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) go(); else if (!v.paused) v.pause(); }); }, { threshold: 0.35 }).observe(v);
+  } else go();
+  st();
+})();

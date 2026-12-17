@@ -896,3 +896,16 @@ summary:hover::after, details[open] summary::after { opacity: 1; }
 .fgrp, .fqg { background: none; border-top: 1px solid transparent; border-image: linear-gradient(90deg, var(--g), rgba(var(--gr), 0) 45%) 1 / 1px 0 0 0 / 0; }
 /* features: no small accent dash above group headings */
 .fgrp h2::before { content: none; display: none; }
+/* home: real gameplay clip in the effects section */
+.fxv { margin: 0 0 28px; }
+.fxv-box { position: relative; border: 1px solid var(--line2); border-radius: 16px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+.fxv video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fxv figcaption { margin-top: 12px; color: var(--muted); font-size: .9rem; max-width: 70ch; }
+.fxv-btn { position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid rgba(236,236,239,.2); border-radius: 10px; background: rgba(11,12,15,.7); color: var(--text); font: 500 .85rem var(--body); cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background-color .2s var(--ease), border-color .2s var(--ease); }
+.fxv-btn:hover { background: rgba(11,12,15,.88); border-color: rgba(236,236,239,.36); }
+.fxv-btn:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.fxv-btn .ic-play, .fxv-btn .t-play { display: none; }
+.fxv-box.paused .fxv-btn .ic-play, .fxv-box.paused .fxv-btn .t-play { display: inline; }
+.fxv-box.paused .fxv-btn .ic-pause, .fxv-box.paused .fxv-btn .t-pause { display: none; }
+@media (max-width: 700px) { .fxv-box { border-radius: 12px; } .fxv-btn { left: 10px; bottom: 10px; height: 32px; } }
+.fxv { max-width: 920px; margin-inline: auto; margin-bottom: 32px; }
