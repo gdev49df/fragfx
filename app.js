@@ -202,3 +202,23 @@ function fillVerify(j) {
     st();
   });
 })();
+
+// глобальные анимации: появление блоков при прокрутке и полоса прогресса
+(function () {
+  var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (rm || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('js');
+  var sel = 'main h2, main .sub, main .lead, main .h-sub, main .fgrp, main .fqg, main .lk, main .tl li, main .info, main .dl-card, main .vt, main .fxv, main .vnow, main .shot, main .steps li, main .split > *, main table, main .faq-i, main details';
+  var els = Array.prototype.filter.call(document.querySelectorAll(sel), function (e) { return !e.closest('.hero') && !e.closest('#demo'); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  els.forEach(function (e) {
+    var sib = e.parentElement ? Array.prototype.indexOf.call(e.parentElement.children, e) : 0;
+    e.style.setProperty('--d', Math.min(sib, 5) * 70 + 'ms'); e.classList.add('rv'); io.observe(e);
+  });
+  var bar = document.createElement('div'); bar.id = 'sp'; document.body.appendChild(bar);
+  var tk = 0;
+  function upd() { tk = 0; var h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')'; }
+  addEventListener('scroll', function () { if (!tk) tk = requestAnimationFrame(upd); }, { passive: true }); upd();
+})();
