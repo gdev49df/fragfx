@@ -922,3 +922,6 @@ summary:hover::after, details[open] summary::after { opacity: 1; }
 .fgrp, .fqg { border-top: 0; border-image: none; }
 .dc-card { margin-top: 20px; }
 .dc-w { display: block; width: 100%; max-width: 350px; height: 500px; border: 0; border-radius: 12px; margin-top: 16px; background: transparent; }
+.tsw-b i { position: relative; border: 1px solid rgba(236,236,239,.35); background: var(--b); box-shadow: none; }
+.tsw-b i::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--a); }
+.dc-w { margin-top: 20px; }

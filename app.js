@@ -190,12 +190,12 @@ function fillVerify(j) {
   var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   Array.prototype.forEach.call(document.querySelectorAll('.fxv'), function (fig) {
     var v = fig.querySelector('video'), b = fig.querySelector('.fxv-btn'), box = fig.querySelector('.fxv-box');
-    if (!v || !b || !box) return;
+    if (!v) return;
     var user = false;
-    function st() { box.classList.toggle('paused', v.paused); }
+    function st() { if (box) box.classList.toggle('paused', v.paused); }
     function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     v.addEventListener('play', st); v.addEventListener('pause', st);
-    b.addEventListener('click', function () { user = true; if (v.paused) play(); else v.pause(); });
+    if (b) b.addEventListener("click", function () { user = true; if (v.paused) play(); else v.pause(); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { if (!rm && !user) play(); } else if (!v.paused) v.pause(); }); }, { threshold: 0.35 }).observe(v);
     } else if (!rm) play();
